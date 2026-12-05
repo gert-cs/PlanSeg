@@ -85,19 +85,19 @@
   },
   "sources": {
     "cv_global_edges": {
-      "name": "CV全图边缘检查候选"
+      "name": "Global edge screening candidate"
     },
     "cv_grid_zero": {
-      "name": "CV局部网格检查候选"
+      "name": "Local grid screening candidate"
     },
     "oof_guided_label_review": {
-      "name": "OOF评分引导的标注复核"
+      "name": "OOF-guided label review"
     },
     "duplicate_screen": {
-      "name": "重复图筛查"
+      "name": "Duplicate screening"
     },
     "source_svg_check": {
-      "name": "源SVG确认缺失"
+      "name": "Source SVG missing-label confirmation"
     }
   },
   "evaluation_note": "Original split membership is preserved. Original test400 and audit-filtered test373 are separate evaluation populations. Do not treat filtering as a model improvement.",

@@ -36,7 +36,7 @@ The reported runs used RTX A5000, seed 42, batch size 8, Adam at 0.001, cross-en
 
 - `notebooks/`: Phase 2 U-Net and 24-epoch training with live-loss curves. The Phase 2 notebook expects the deduplication list described inside it.
 - `data_pipeline/handoff/`: dataset loading, selection policies, paired transforms, manifest, and standalone data-interface notebook.
-- `docs/REPORT.md`: evaluation, analysis, limitations, and team contributions; `docs/EXPERIMENTS_SUMMARY_ZH.md`: Chinese handoff of recent experiments.
+- `docs/REPORT.md`: evaluation, analysis, limitations, and team contributions; `docs/EXPERIMENTS_SUMMARY.md`: team handoff of recent experiments.
 - `docs/label_spec_v2_category_map.json` and `scripts/planseg_labels.py`: annotation mapping and mask generation helpers.
 - `scripts/colab_dedup.py`: duplicate-screening helper. `scripts/colab_cell7_test.py` and `scripts/colab_cell8_test_analysis.py`: earlier U-Net test evaluation and analysis.
 - `results/`: selected earlier metric summaries; the report includes the 24-epoch comparison curve.
