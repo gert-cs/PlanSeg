@@ -21,3 +21,15 @@ venv/
 .ipynb_checkpoints/
 .DS_Store
 .vscode/
+
+# Local generated pages
+/outputs/
+
+# Private notes, audit records, and generated experiments
+/gerry-agentnote.md
+/AGENTS.md
+/experiments/
+/data_pipeline/planseg_manifest.json
+/data_pipeline/PlanSeg_data_pipeline.ipynb
+/data_pipeline/*.zip
+/results/**/*.pt

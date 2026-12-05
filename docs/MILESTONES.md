@@ -1,5 +1,7 @@
 # CS5330 Capstone Milestones
 
+> Historical syllabus planning document. For the current Phase 3 deliverables, consult the course assignment: code, documentation, data access, evaluation, and team contributions. The team confirmed that a paper is not required. The current assignment is due December 8, 2026.
+
 **Date status:** The dates below are the original course-syllabus schedule for Fall 2026. The instructor approved an extension for this self-selected project, but the new dates are not recorded in the project notes reviewed so far. Treat the dates below as the syllabus schedule, not as confirmation of the revised deadlines.
 
 As of 2026-10-27, the original Phase 1 date (2026-10-05) has passed. The instructor-approved extension may change that deadline; its revised date needs to be recorded before this schedule is treated as actionable.

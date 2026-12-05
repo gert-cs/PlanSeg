@@ -1,0 +1,716 @@
+{
+ "Wall": {
+  "label": "wall",
+  "confirmed": true,
+  "n": 1315,
+  "plans": 90
+ },
+ "Wall External": {
+  "label": "wall",
+  "confirmed": true,
+  "n": 818,
+  "plans": 90
+ },
+ "Railing": {
+  "label": "wall",
+  "confirmed": true,
+  "n": 275,
+  "plans": 70
+ },
+ "Column Rectangle": {
+  "label": "wall",
+  "confirmed": true,
+  "n": 150,
+  "plans": 29
+ },
+ "Column FreeShape": {
+  "label": "wall",
+  "confirmed": true,
+  "n": 13,
+  "plans": 6
+ },
+ "Column Circle": {
+  "label": "wall",
+  "confirmed": true,
+  "n": 9,
+  "plans": 6
+ },
+ "PanelArea": {
+  "label": "door",
+  "confirmed": true,
+  "n": 874,
+  "plans": 90
+ },
+ "Threshold": {
+  "label": "inherit",
+  "confirmed": true,
+  "n": 832,
+  "plans": 90
+ },
+ "Door Swing": {
+  "label": "door",
+  "confirmed": true,
+  "n": 786,
+  "plans": 90
+ },
+ "Glass": {
+  "label": "inherit",
+  "confirmed": true,
+  "n": 736,
+  "plans": 88
+ },
+ "Panel": {
+  "label": "inherit",
+  "confirmed": true,
+  "n": 736,
+  "plans": 88
+ },
+ "Window Regular": {
+  "label": "window",
+  "confirmed": true,
+  "n": 733,
+  "plans": 88
+ },
+ "Panel Left": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 480,
+  "plans": 89
+ },
+ "Panel Right": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 390,
+  "plans": 86
+ },
+ "Door None": {
+  "label": "room",
+  "confirmed": true,
+  "n": 28,
+  "plans": 21
+ },
+ "Door Slide": {
+  "label": "door",
+  "confirmed": true,
+  "n": 8,
+  "plans": 6
+ },
+ "Door Zfold": {
+  "label": "door",
+  "confirmed": true,
+  "n": 6,
+  "plans": 4
+ },
+ "Door RollUp": {
+  "label": "door",
+  "confirmed": true,
+  "n": 4,
+  "plans": 3
+ },
+ "Panel Center": {
+  "label": "door",
+  "confirmed": true,
+  "n": 4,
+  "plans": 3
+ },
+ "Window Sauna": {
+  "label": "window",
+  "confirmed": true,
+  "n": 3,
+  "plans": 1
+ },
+ "WalkinLine": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 161,
+  "plans": 27
+ },
+ "Steps": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 161,
+  "plans": 27
+ },
+ "Flight": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 101,
+  "plans": 27
+ },
+ "Stairs": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 86,
+  "plans": 27
+ },
+ "Winding": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 52,
+  "plans": 16
+ },
+ "RoundedWinding": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 6,
+  "plans": 1
+ },
+ "Landing": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 3,
+  "plans": 2
+ },
+ "Space Undefined": {
+  "label": "room",
+  "confirmed": true,
+  "n": 195,
+  "plans": 75
+ },
+ "Space Outdoor": {
+  "label": "room",
+  "confirmed": true,
+  "n": 150,
+  "plans": 80
+ },
+ "Space Bedroom": {
+  "label": "room",
+  "confirmed": true,
+  "n": 140,
+  "plans": 63
+ },
+ "Space Bath": {
+  "label": "room",
+  "confirmed": true,
+  "n": 118,
+  "plans": 68
+ },
+ "Space Kitchen": {
+  "label": "room",
+  "confirmed": true,
+  "n": 78,
+  "plans": 77
+ },
+ "Space Entry": {
+  "label": "room",
+  "confirmed": true,
+  "n": 70,
+  "plans": 63
+ },
+ "Space LivingRoom": {
+  "label": "room",
+  "confirmed": true,
+  "n": 70,
+  "plans": 69
+ },
+ "Space Closet": {
+  "label": "room",
+  "confirmed": true,
+  "n": 44,
+  "plans": 37
+ },
+ "Space Storage": {
+  "label": "room",
+  "confirmed": true,
+  "n": 33,
+  "plans": 29
+ },
+ "Space UserDefined": {
+  "label": "room",
+  "confirmed": true,
+  "n": 31,
+  "plans": 24
+ },
+ "Space DraughtLobby": {
+  "label": "room",
+  "confirmed": true,
+  "n": 27,
+  "plans": 26
+ },
+ "Space Dining": {
+  "label": "room",
+  "confirmed": true,
+  "n": 21,
+  "plans": 21
+ },
+ "Space Room": {
+  "label": "room",
+  "confirmed": true,
+  "n": 19,
+  "plans": 12
+ },
+ "Space Utility": {
+  "label": "room",
+  "confirmed": true,
+  "n": 18,
+  "plans": 18
+ },
+ "Space Den": {
+  "label": "room",
+  "confirmed": true,
+  "n": 11,
+  "plans": 10
+ },
+ "Space TechnicalRoom": {
+  "label": "room",
+  "confirmed": true,
+  "n": 10,
+  "plans": 10
+ },
+ "Space Garage": {
+  "label": "room",
+  "confirmed": true,
+  "n": 7,
+  "plans": 7
+ },
+ "Space Sauna": {
+  "label": "room",
+  "confirmed": true,
+  "n": 6,
+  "plans": 6
+ },
+ "Space Hall": {
+  "label": "room",
+  "confirmed": true,
+  "n": 4,
+  "plans": 3
+ },
+ "Space CarPort": {
+  "label": "room",
+  "confirmed": true,
+  "n": 4,
+  "plans": 4
+ },
+ "Space Office": {
+  "label": "room",
+  "confirmed": true,
+  "n": 3,
+  "plans": 3
+ },
+ "Space DressingRoom": {
+  "label": "room",
+  "confirmed": true,
+  "n": 2,
+  "plans": 2
+ },
+ "Space Alcove": {
+  "label": "room",
+  "confirmed": true,
+  "n": 2,
+  "plans": 2
+ },
+ "Space Basement": {
+  "label": "room",
+  "confirmed": true,
+  "n": 2,
+  "plans": 1
+ },
+ "Space RecreationRoom": {
+  "label": "room",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "FixedFurniture Closet": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 558,
+  "plans": 89
+ },
+ "FixedFurniture ElectricalAppliance": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 417,
+  "plans": 89
+ },
+ "FixedFurniture BaseCabinet": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 313,
+  "plans": 90
+ },
+ "FixedFurnitureSet": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 208,
+  "plans": 83
+ },
+ "FixedFurniture Sink": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 178,
+  "plans": 87
+ },
+ "FixedFurniture CoatCloset": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 168,
+  "plans": 64
+ },
+ "FixedFurniture WallCabinet": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 160,
+  "plans": 75
+ },
+ "FixedFurniture Toilet": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 127,
+  "plans": 89
+ },
+ "FixedFurniture Shower": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 116,
+  "plans": 87
+ },
+ "FixedFurniture ShowerScreen": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 57,
+  "plans": 29
+ },
+ "FixedFurniture SaunaBenchMid": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 43,
+  "plans": 37
+ },
+ "FixedFurniture SaunaBenchHigh": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 40,
+  "plans": 35
+ },
+ "FixedFurniture Housing": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 40,
+  "plans": 24
+ },
+ "FixedFurniture SaunaBench": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 39,
+  "plans": 14
+ },
+ "FixedFurniture DoubleSink": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 33,
+  "plans": 31
+ },
+ "FixedFurniture SaunaBenchLow": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 29,
+  "plans": 28
+ },
+ "FixedFurniture Misc": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 27,
+  "plans": 21
+ },
+ "FixedFurniture RoundSink": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 24,
+  "plans": 15
+ },
+ "FixedFurniture Fireplace": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 11,
+  "plans": 11
+ },
+ "FixedFurniture Chimney": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 11,
+  "plans": 6
+ },
+ "FixedFurniture FireplaceCorner": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 11,
+  "plans": 10
+ },
+ "FixedFurniture ShowerCab": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 7,
+  "plans": 7
+ },
+ "FixedFurniture DoubleSinkRight": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 7,
+  "plans": 7
+ },
+ "FixedFurniture Bathtub": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 7,
+  "plans": 7
+ },
+ "FixedFurniture CoatRack": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 3,
+  "plans": 3
+ },
+ "FixedFurniture Jacuzzi": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 2,
+  "plans": 2
+ },
+ "FixedFurniture ClosetTriangle": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 2,
+  "plans": 2
+ },
+ "FixedFurniture WoodStove": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 2,
+  "plans": 2
+ },
+ "FixedFurniture ShowerScreenRoundRight": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "FixedFurniture ShowerScreenRoundLeft": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "FixedFurniture WaterTap": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "FixedFurniture PlaceForFireplaceCorner": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "FixedFurniture PlaceForFireplace": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "FixedFurniture CounterTop": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "BoundaryPolygon": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 2372,
+  "plans": 90
+ },
+ "InnerPolygon": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 503,
+  "plans": 90
+ },
+ "electricitySign": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 324,
+  "plans": 88
+ },
+ "OuterDrain": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 242,
+  "plans": 90
+ },
+ "InnerDrain": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 242,
+  "plans": 90
+ },
+ "Faucet": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 242,
+  "plans": 90
+ },
+ "Hanger": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 168,
+  "plans": 64
+ },
+ "Bench": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 151,
+  "plans": 51
+ },
+ "Indicator": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 116,
+  "plans": 87
+ },
+ "OuterCircle": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 90,
+  "plans": 86
+ },
+ "Doors": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 86,
+  "plans": 79
+ },
+ "Handle": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 79,
+  "plans": 48
+ },
+ "InnerPolygonLeft": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 40,
+  "plans": 38
+ },
+ "InnerPolygonRight": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 40,
+  "plans": 38
+ },
+ "Lines": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 24,
+  "plans": 21
+ },
+ "FireBox": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 24,
+  "plans": 21
+ },
+ "OverlayPolygon": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 14,
+  "plans": 13
+ },
+ "Pipe": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 11,
+  "plans": 6
+ },
+ "Tub": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 9,
+  "plans": 9
+ },
+ "heaterSign": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 4,
+  "plans": 4
+ },
+ "Bar": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 3,
+  "plans": 3
+ },
+ "Tap": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "InnerCircle": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1,
+  "plans": 1
+ },
+ "DimensionMark": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 4264,
+  "plans": 88
+ },
+ "Name": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1982,
+  "plans": 90
+ },
+ "Direction": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1901,
+  "plans": 90
+ },
+ "Dimension": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1066,
+  "plans": 88
+ },
+ "Visual": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1066,
+  "plans": 88
+ },
+ "SpaceDimensionsLabel": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1066,
+  "plans": 88
+ },
+ "TextLabel NameLabel": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1066,
+  "plans": 88
+ },
+ "TextLabel DimensionMeasureLabel": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1066,
+  "plans": 88
+ },
+ "TextLabel": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 50,
+  "plans": 24
+ },
+ "EditorControls": {
+  "label": "transparent",
+  "confirmed": true,
+  "n": 1976,
+  "plans": 70
+ }
+}
