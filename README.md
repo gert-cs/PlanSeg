@@ -1,10 +1,59 @@
 # PlanSeg: Floor Plan Semantic Segmentation
 
-PlanSeg is a CS 5330 Pattern Recognition and Computer Vision team capstone that segments floor plans into background, walls, doors, windows, and rooms. It compares a classical image-processing approach with a U-Net and explores data selection and geometric augmentation.
+## Abstract
 
-## Results and documentation
+PlanSeg segments floor plans into background, walls, doors, windows, and rooms. We compare a classical image-processing baseline with two trained approaches: a ResNet34 U-Net and a LoRA-adapted SAM3 model. On the original 400-plan test set, the final U-Net D and SAM3 models obtain foreground mIoU of 0.7903 and 0.7631, respectively. The models differ in training data and setup, so this comparison does not isolate the effect of architecture. The test set contains confirmed annotation issues and was involved in earlier data auditing; results should be interpreted with those limitations in mind.
+
+## Introduction
+
+Floor plans represent walls, openings, and rooms with conventions that vary across drawings. Small doors and windows, overlapping views, and incomplete labels make pixel-level segmentation challenging. We study how well the approaches recover four foreground classes and examine cases where model predictions and the provided annotations disagree.
+
+## Overview
 
 The [technical report](docs/REPORT.md) contains historical methods, exploratory results, limitations, and a [discussion of possible error sources](docs/REPORT.md#discussion-exploratory-error-analysis). On the original 400-image test split, the earlier 3-epoch U-Net obtained foreground mIoU 0.619 and the classical method 0.301. A later 24-epoch exploratory comparison obtained validation mIoU 0.7613 without augmentation and 0.7225 with random rotation and reflection on 371 audited plans. These use different experiments and splits; the 24-epoch models have not been evaluated on an independent test set.
+
+## Data
+
+- Original dataset: [CubiCasa5K on Zenodo](https://zenodo.org/records/2613548). Check its license before reuse.
+- Prepared 512-pixel images and masks: [shared data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). The folder is configured for link-viewing; instructor-side access should still be checked.
+- Data interface: [`data_pipeline/handoff/`](data_pipeline/handoff/).
+
+The original split contains 4,200 training, 400 validation, and 400 test plans. The default audited policy selects 3,838 / 371 / 373 respectively. It excludes candidate problem cases and duplicates without modifying source labels; not all candidates are confirmed errors. Auditing used the full dataset, so filtered validation and test sets are not independent held-out evaluations. Images are resized preserving aspect ratio to a 512-pixel long edge, then padded on the right and bottom. Mask IDs are 0 background, 1 wall, 2 door, 3 window, 4 room. The prepared folder has `train`, `val`, and `test`, each with `images/` and `masks/` PNG files.
+
+## Methods
+
+The classical baseline uses image processing to estimate structural regions. U-Net D uses an ImageNet-pretrained ResNet34 encoder and a cross-entropy plus Dice objective; its checkpoint was selected using validation foreground mIoU. SAM3 was adapted with LoRA using 500 training plans for 10 epochs. Its validation-selected checkpoint and threshold were applied to the original test set. SAM3 uses text prompts for each class and assigns overlapping predictions by confidence; it does not use ground-truth clicks at test time.
+
+For dataset-level evaluation, we sum the pixel confusion matrix across the test set, compute IoU for each foreground class, and average the four class IoUs. Training settings differ across methods. See the [implementation guide](docs/IMPLEMENTATION.md) and [SAM3 source archive](sam3_planseg/README.md) for details and reproduction limits.
+
+## Results
+
+Owner: Xueyan Zhang. The code is in `unet/`, the tests in `tests/`, and the run results in `results/unet_phase3/`. It reads data through the shared data interface in `data_pipeline/handoff` and does not change it.
+
+### Test-set comparison
+
+The results below use the original 400 test plans. The models differ in training data and procedure; see the [discussion](#discussion) and [limitations](#limitations) when interpreting the comparison.
+
+| Method | Foreground mIoU |
+|---|---:|
+| Classical image processing | 0.301 |
+| Earlier U-Net, 3 epochs | 0.619 |
+| U-Net D | 0.7903 |
+| SAM3 LoRA | 0.7631 |
+
+On the original 400-plan test set, the same set used in Phase 2, foreground mean IoU went from 0.619 to 0.790. Doors improved the most.
+
+The final U-Net D result includes all 400 plans, including `high_quality_architectural_7705`, whose source annotation is incomplete. This makes the comparison against its ground truth unfair for that case. The final SAM3 LoRA result on the same original 400-plan set is foreground mIoU 0.7631; see [the SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view) for its evaluation and text-prompt fusion policy.
+
+| Class | Phase 2 U-Net | Phase 3 U-Net |
+|---|---|---|
+| wall | 0.670 | 0.775 |
+| door | 0.372 | 0.689 |
+| window | 0.524 | 0.760 |
+| room | 0.911 | 0.938 |
+| mean (4 classes) | 0.619 | 0.790 |
+
+By drawing style on the same 400 plans: clean 0.840, colorful 0.821, architectural 0.770. On the cleaned 373-plan test subset the score is 0.797. That subset is filtered from the original test set, so it is a reference number and not a new independent test.
 
 ### Training loss curves
 
@@ -20,13 +69,44 @@ The following plots show training loss for the two final models, U-Net D and fin
 
 SAM3 values are the last logged cumulative averages in each epoch, through zero-based batch 480 of 500, rounded as printed. They are not complete-epoch averages. Data were extracted from the [shared SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view). See the [appendix](#appendix-experimental-training-curves) for other experimental runs, data, and plotting code.
 
-## Data
+### U-Net D: best and worst test cases
 
-- Original dataset: [CubiCasa5K on Zenodo](https://zenodo.org/records/2613548). Check its license before reuse.
-- Prepared 512-pixel images and masks: [shared data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). The folder is configured for link-viewing; instructor-side access should still be checked.
-- Data interface: [`data_pipeline/handoff/`](data_pipeline/handoff/).
+The table ranks individual plans by foreground mIoU on the original 400-plan test set. For each image, classes with an empty prediction-and-ground-truth union are excluded. This per-image score differs from the dataset-level score, which first accumulates pixel counts across images.
 
-The original split contains 4,200 training, 400 validation, and 400 test plans. The default audited policy selects 3,838 / 371 / 373 respectively. It excludes candidate problem cases and duplicates without modifying source labels; not all candidates are confirmed errors. Auditing used the full dataset, so filtered validation and test sets are not independent held-out evaluations. Images are resized preserving aspect ratio to a 512-pixel long edge, then padded on the right and bottom. Mask IDs are 0 background, 1 wall, 2 door, 3 window, 4 room. The prepared folder has `train`, `val`, and `test`, each with `images/` and `masks/` PNG files.
+| Datapt# | Group | Rank | Per-image mIoU |
+|---|---|---:|---:|
+| colorful_3598 | Best | 1 | 0.9607 |
+| high_quality_8230 | Best | 2 | 0.9468 |
+| high_quality_architectural_1856 | Best | 3 | 0.9427 |
+| high_quality_architectural_7705 | Worst | 1 | 0.1168 |
+| high_quality_architectural_3527 | Worst | 2 | 0.3308 |
+| high_quality_architectural_5135 | Worst | 3 | 0.3532 |
+
+![U-Net D best three test cases, original image, ground truth, and prediction](results/case_review/unet_d_best.png)
+
+![U-Net D worst three test cases, including the incompletely annotated 7705](results/case_review/unet_d_worst.png)
+
+The ground-truth and prediction panels blend 20% of the original image with 80% of the colored mask. The original annotation for 7705 contains only seven wall polygons and no door, window, or room annotations. Its low score therefore reflects incomplete ground truth as well as any model errors; it is not a fair assessment of that case. The wall-edge audit did not detect this missing-annotation problem. The later default audited selection explicitly excludes 7705, but automatic data-quality detection needs improvement. Other annotation issues may remain undetected; their frequency and severity are unknown. See the [7705 sensitivity analysis](#appendix-7705-sensitivity-analysis).
+
+## Discussion
+
+We inspected the three highest- and 15 lowest-scoring U-Net D test plans. These cases were selected by score rather than sampled randomly, so they cannot establish how common a failure mode is. Comparable SAM3 per-image predictions were unavailable.
+
+**Incomplete annotations.** Plan 7705 has a confirmed incomplete source annotation. In 6269, the GT mask has no room pixels; omitting room changes its per-image mIoU from 0.4917 to 0.6557. This shows sensitivity to the provided mask, but does not by itself establish the correct annotation or true model accuracy. The team also identified annotation problems in 1319 and 9223; the exact corrections have not been independently verified.
+
+**Multiple views and projection lines.** Several low-scoring images, including 5135 and 6652, contain multiple views or dense linework. Lines projected from below a cutting plane might be confused with walls on the current floor. The available images do not establish which specific lines are projection lines or whether they caused the prediction errors.
+
+**Exterior boundaries.** A boundary that continues toward the drawing frame may make outdoor space appear enclosed when surrounding context is missing. In 3527 and 6652, predicted room areas extend beyond the GT, but this observation does not establish that a frame-reaching boundary caused the difference. Source drawings and annotation rules are needed to test the hypothesis.
+
+**Multiple dwellings.** A sheet may show several dwellings while annotations cover only a selected unit. In 1319, the model predicts an additional dwelling area that the GT leaves unmarked. The intended annotation scope still needs independent confirmation; this one case cannot establish prevalence.
+
+**Alternative evaluation.** Across all 400 plans, wall/door/window mIoU is 0.7413, compared with 0.7903 when room is included; room is the highest-scoring class. Wall/door/window mean recall is 0.8447. Recall measures labeled pixels recovered and ignores extra predictions, so it complements rather than replaces IoU. Exactly two GT masks have no room pixels, but this count does not detect partial omissions or establish that every absence is an error.
+
+The full [exploratory analysis](docs/REPORT.md#discussion-exploratory-error-analysis) includes class-level results and provenance. These hypotheses need systematic review of source drawings, annotation conventions, and a representative sample before causal conclusions are drawn.
+
+## Limitations
+
+The original test set was involved in earlier data auditing and includes known annotation errors. The model comparisons use different training setups and single runs. SAM3 checkpoints and some original runtime artifacts are not yet available for full reproduction. The effect of removing 7705 is reported separately in the [appendix](#appendix-7705-sensitivity-analysis); it is not an estimate of the unknown true score.
 
 ## Implementation guide
 
@@ -77,56 +157,7 @@ The extracted source and archived notebook are in `sam3_planseg/` and `notebooks
 
 Full datasets and model checkpoints are not stored in Git. Some Phase 2 method code remains in team Colab notebooks; access and complete reproduction of every method still need verification.
 
-## Phase 3 U-Net
-
-Owner: Xueyan Zhang. The code is in `unet/`, the tests in `tests/`, and the run results in `results/unet_phase3/`. It reads data through the shared data interface in `data_pipeline/handoff` and does not change it.
-
-### Result
-
-On the original 400-plan test set, the same set used in Phase 2, foreground mean IoU went from 0.619 to 0.790. Doors improved the most.
-
-The final U-Net D result includes all 400 plans, including `high_quality_architectural_7705`, whose source annotation is incomplete. This makes the comparison against its ground truth unfair for that case. The final SAM3 LoRA result on the same original 400-plan set is foreground mIoU 0.7631; see [the SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view) for its evaluation and text-prompt fusion policy.
-
-| Class | Phase 2 U-Net | Phase 3 U-Net |
-|---|---|---|
-| wall | 0.670 | 0.775 |
-| door | 0.372 | 0.689 |
-| window | 0.524 | 0.760 |
-| room | 0.911 | 0.938 |
-| mean (4 classes) | 0.619 | 0.790 |
-
-By drawing style on the same 400 plans: clean 0.840, colorful 0.821, architectural 0.770. On the cleaned 373-plan test subset the score is 0.797. That subset is filtered from the original test set, so it is a reference number and not a new independent test.
-
-### U-Net D: best and worst test cases
-
-The table ranks individual plans by foreground mIoU on the original 400-plan test set. For each image, classes with an empty prediction-and-ground-truth union are excluded. This per-image score differs from the dataset-level score, which first accumulates pixel counts across images.
-
-| Datapt# | Group | Rank | Per-image mIoU |
-|---|---|---:|---:|
-| colorful_3598 | Best | 1 | 0.9607 |
-| high_quality_8230 | Best | 2 | 0.9468 |
-| high_quality_architectural_1856 | Best | 3 | 0.9427 |
-| high_quality_architectural_7705 | Worst | 1 | 0.1168 |
-| high_quality_architectural_3527 | Worst | 2 | 0.3308 |
-| high_quality_architectural_5135 | Worst | 3 | 0.3532 |
-
-![U-Net D best three test cases, original image, ground truth, and prediction](results/case_review/unet_d_best.png)
-
-![U-Net D worst three test cases, including the incompletely annotated 7705](results/case_review/unet_d_worst.png)
-
-The ground-truth and prediction panels blend 20% of the original image with 80% of the colored mask. The original annotation for 7705 contains only seven wall polygons and no door, window, or room annotations. Its low score therefore reflects incomplete ground truth as well as any model errors; it is not a fair assessment of that case. The wall-edge audit did not detect this missing-annotation problem. The later default audited selection explicitly excludes 7705, but automatic data-quality detection needs improvement. Other annotation issues may remain undetected; their frequency and severity are unknown. See the [7705 sensitivity analysis](#appendix-7705-sensitivity-analysis).
-
-### Experiments
-
-All runs use a ResNet34 U-Net with ImageNet weights, AdamW, learning rate 3e-4, batch size 8, one warmup epoch then cosine decay, and mixed precision on a Colab T4. The best epoch is picked by foreground mean IoU on the cleaned validation set (371 plans).
-
-| Run | Augmentation | Loss | Epochs | Best val mIoU | Door IoU |
-|---|---|---|---|---|---|
-| A | D4 rotation and mirror | cross entropy | 15 | 0.725 | 0.567 |
-| C | none | cross entropy | 24 recorded | 0.778 | 0.654 |
-| D | none | cross entropy + Dice | 24 | 0.800 | 0.696 |
-
-Run D is the final model. Three things we learned. In this single run augmentation scored lower, consistent with the 24-epoch runs in `notebooks/PlanSeg_runpod_24epoch_*.ipynb`. The CE + Dice run scored about 2 points higher in mean IoU and 4 points higher on doors; the single runs do not isolate causality. And 24 epochs were enough: D peaked at epoch index 15, the 16th epoch and validation stayed flat after that while training loss kept falling.
+## U-Net implementation and reproduction
 
 ### Modules
 
@@ -178,6 +209,18 @@ The final U-Net D score above uses all 400 original test plans. As a diagnostic 
 | Foreground mIoU | 0.7903 | 0.7917 |
 
 Excluding this one case raises U-Net D foreground mIoU by approximately 0.00134, or 0.13 percentage points. This measures sensitivity to removing 7705, not the difference from the unknown true score: its corrected ground truth and the full extent of other labeling errors are not known. The 399-plan result is not directly comparable to SAM3's reported 400-plan result; SAM3's per-image prediction for 7705 was not available for this calculation.
+
+## Appendix: Phase 3 U-Net experiments
+
+All runs use a ResNet34 U-Net with ImageNet weights, AdamW, learning rate 3e-4, batch size 8, one warmup epoch then cosine decay, and mixed precision on a Colab T4. The best epoch is picked by foreground mean IoU on the cleaned validation set (371 plans).
+
+| Run | Augmentation | Loss | Epochs | Best val mIoU | Door IoU |
+|---|---|---|---|---|---|
+| A | D4 reported; configuration needs verification | cross entropy | 15 | 0.725 | 0.567 |
+| C | none | cross entropy | 24 recorded | 0.778 | 0.654 |
+| D | none | cross entropy + Dice | 24 | 0.800 | 0.696 |
+
+Run D is the final model. Run A was described as using D4, but its saved configuration does not specify augmentation; the run settings need confirmation. In the separate 24-epoch experiments in `notebooks/PlanSeg_runpod_24epoch_*.ipynb`, the single D4 run scored lower than the no-augmentation run. The CE + Dice run D scored about 2 points higher in mean IoU and 4 points higher on doors than C; these single runs do not isolate causality. D peaked at epoch index 15, the 16th epoch, and validation stayed approximately flat afterward while training loss continued to fall.
 
 ## Appendix: experimental training curves
 
