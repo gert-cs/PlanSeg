@@ -1,0 +1,1 @@
+{"run_name": "r34_lr3e-4_ce_dice_24ep_noaug", "loss": "ce_dice", "augmentation": "none", "max_epochs": 24}
