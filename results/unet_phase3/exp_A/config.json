@@ -1,0 +1,12 @@
+{
+ "run_name": "r34_lr3e-4_ce_15ep",
+ "encoder": "resnet34",
+ "lr": 0.0003,
+ "weight_decay": 0.0001,
+ "max_epochs": 15,
+ "patience": 8,
+ "warmup_epochs": 1,
+ "loss": "ce",
+ "amp": true,
+ "limit_train_batches": null
+}
