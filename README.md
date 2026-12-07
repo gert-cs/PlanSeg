@@ -6,6 +6,22 @@ PlanSeg is a CS 5330 Pattern Recognition and Computer Vision team capstone that 
 
 The [technical report](docs/REPORT.md) contains historical methods, exploratory results, and limitations. On the original 400-image test split, the earlier 3-epoch U-Net obtained foreground mIoU 0.619 and the classical method 0.301. A later 24-epoch exploratory comparison obtained validation mIoU 0.7613 without augmentation and 0.7225 with random rotation and reflection on 371 audited plans. These use different experiments and splits; the 24-epoch models have not been evaluated on an independent test set.
 
+### Training loss curves
+
+The following plots show recorded training loss, not test performance. Different loss functions have different scales: compare trends within a plot, not loss magnitudes across plots. The runs are single experiments without uncertainty estimates.
+
+![Exploratory U-Net training loss for three 24-epoch runs](results/training_curves/exploratory_unet_loss.svg)
+
+![Phase 3 U-Net cross-entropy training loss for runs A and C](results/training_curves/phase3_unet_ce_loss.svg)
+
+![Phase 3 U-Net cross-entropy plus Dice training loss for run D and a possible run B](results/training_curves/phase3_unet_ce_dice_loss.svg)
+
+The short CE + Dice run is a possible B run found in shared storage; its identity and reason for stopping are unconfirmed. Only three epochs were recorded.
+
+![SAM3 LoRA training loss over ten epochs](results/training_curves/sam3_lora_loss.svg)
+
+SAM3 values are the last logged cumulative averages in each epoch, through zero-based batch 480 of 500, rounded as printed. They are not complete-epoch averages. Data were extracted from the [shared SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view); the extracted values and plotting script are in [training curves](results/training_curves/) and [plot_training_curves.py](scripts/plot_training_curves.py). The earlier 3-epoch ablation result files do not contain complete histories and are omitted.
+
 ## Data
 
 - Original dataset: [CubiCasa5K on Zenodo](https://zenodo.org/records/2613548). Check its license before reuse.
