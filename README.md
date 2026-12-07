@@ -4,15 +4,19 @@ PlanSeg is a CS 5330 Pattern Recognition and Computer Vision team capstone that 
 
 ## Results and documentation
 
-The [technical report](docs/REPORT.md) describes methods, evaluation, results, limitations, and contributions. On the original 400-image test split, the earlier 3-epoch U-Net obtained foreground mIoU 0.619 and the classical method 0.301. A later 24-epoch exploratory comparison obtained validation mIoU 0.7613 without augmentation and 0.7225 with random rotation and reflection on 371 audited plans. These use different experiments and splits; the 24-epoch models have not been evaluated on an independent test set.
+The [technical report](docs/REPORT.md) contains historical methods, exploratory results, and limitations. On the original 400-image test split, the earlier 3-epoch U-Net obtained foreground mIoU 0.619 and the classical method 0.301. A later 24-epoch exploratory comparison obtained validation mIoU 0.7613 without augmentation and 0.7225 with random rotation and reflection on 371 audited plans. These use different experiments and splits; the 24-epoch models have not been evaluated on an independent test set.
 
 ## Data
 
 - Original dataset: [CubiCasa5K on Zenodo](https://zenodo.org/records/2613548). Check its license before reuse.
-- Prepared 512-pixel images and masks: see the [technical report](docs/REPORT.md) for the project data link and current access status.
+- Prepared 512-pixel images and masks: [shared data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). The folder is configured for link-viewing; instructor-side access should still be checked.
 - Data interface: [`data_pipeline/handoff/`](data_pipeline/handoff/).
 
 The original split contains 4,200 training, 400 validation, and 400 test plans. The default audited policy selects 3,838 / 371 / 373 respectively. It excludes candidate problem cases and duplicates without modifying source labels; not all candidates are confirmed errors. Auditing used the full dataset, so filtered validation and test sets are not independent held-out evaluations. Images are resized preserving aspect ratio to a 512-pixel long edge, then padded on the right and bottom. Mask IDs are 0 background, 1 wall, 2 door, 3 window, 4 room. The prepared folder has `train`, `val`, and `test`, each with `images/` and `masks/` PNG files.
+
+## Implementation guide
+
+See [implementation and data documentation](docs/IMPLEMENTATION.md) for architecture, preprocessing, data structure, dependencies, and reproducibility limits. The SAM3 source and its missing original runtime artifacts are documented in [SAM3 source archive](sam3_planseg/README.md). [Final testing and evaluation](docs/FINAL_EVALUATION.md) is reserved for the team to complete.
 
 ## Setup and reproduction
 
@@ -32,11 +36,27 @@ Use a GPU runtime with Python, PyTorch, torchvision, NumPy, Pillow, matplotlib, 
 
 The reported runs used RTX A5000, seed 42, batch size 8, Adam at 0.001, cross-entropy, and an ImageNet-pretrained ResNet34 U-Net. GPU and library differences may affect results. The shared copies replace the audit manifest with a de-identified manifest; selected sample IDs and order were checked, but these copies have not been retrained end to end.
 
+### Classical method
+
+Install `numpy`, `Pillow`, `scipy`, and `opencv-python-headless`. For a folder of prepared PNGs:
+
+```bash
+python -m classical.predict --images /path/to/test/images --output /tmp/planseg-predictions
+python -m classical.evaluate --predictions /tmp/planseg-predictions --masks /path/to/test/masks
+```
+
+### SAM3
+
+The extracted source and archived notebook are in `sam3_planseg/` and `notebooks/PlanSeg_SAM3_source.ipynb`. The original team training configuration and checkpoint are still needed for full reproduction; see [SAM3 setup and missing artifacts](sam3_planseg/README.md).
+
 ## Repository guide
 
+- `classical/`: classical segmentation, prediction and evaluation.
+- `unet/`: trainable U-Net, losses, metrics and configuration.
+- `sam3_planseg/`: extracted SAM3 adaptation and evaluation source.
 - `notebooks/`: Phase 2 U-Net and 24-epoch training with live-loss curves. The Phase 2 notebook expects the deduplication list described inside it.
 - `data_pipeline/handoff/`: dataset loading, selection policies, paired transforms, manifest, and standalone data-interface notebook.
-- `docs/REPORT.md`: evaluation, analysis, limitations, and team contributions; `docs/EXPERIMENTS_SUMMARY.md`: team handoff of recent experiments.
+- `docs/REPORT.md`: historical evaluation, analysis, and limitations; `docs/EXPERIMENTS_SUMMARY.md`: team handoff of recent experiments.
 - `docs/label_spec_v2_category_map.json` and `scripts/planseg_labels.py`: annotation mapping and mask generation helpers.
 - `scripts/colab_dedup.py`: duplicate-screening helper. `scripts/colab_cell7_test.py` and `scripts/colab_cell8_test_analysis.py`: earlier U-Net test evaluation and analysis.
 - `results/`: selected earlier metric summaries; the report includes the 24-epoch comparison curve.
@@ -68,10 +88,10 @@ All runs use a ResNet34 U-Net with ImageNet weights, AdamW, learning rate 3e-4, 
 | Run | Augmentation | Loss | Epochs | Best val mIoU | Door IoU |
 |---|---|---|---|---|---|
 | A | D4 rotation and mirror | cross entropy | 15 | 0.725 | 0.567 |
-| C | none | cross entropy | 20 | 0.778 | 0.654 |
+| C | none | cross entropy | 24 recorded | 0.778 | 0.654 |
 | D | none | cross entropy + Dice | 24 | 0.800 | 0.696 |
 
-Run D is the final model. Three things we learned. Augmentation hurt at this training length, which matches the 24-epoch runs in `notebooks/PlanSeg_runpod_24epoch_*.ipynb`. Adding Dice loss gave about 2 more points of mean IoU and 4 more on doors, and doors were learned much sooner, because Dice is averaged per class and a small class is not drowned out by background and rooms. And 24 epochs were enough: D peaked at epoch 15 and validation stayed flat after that while training loss kept falling.
+Run D is the final model. Three things we learned. In this single run augmentation scored lower, consistent with the 24-epoch runs in `notebooks/PlanSeg_runpod_24epoch_*.ipynb`. The CE + Dice run scored about 2 points higher in mean IoU and 4 points higher on doors; the single runs do not isolate causality. And 24 epochs were enough: D peaked at epoch index 15, the 16th epoch and validation stayed flat after that while training loss kept falling.
 
 ### Modules
 
@@ -105,7 +125,7 @@ Training takes about 50 minutes on a T4. The trained D model is too large for Gi
 ### Known issues
 
 - Free Colab GPUs disconnect after a few hours. Training saves `last.pt` every epoch, so running the same command again continues from the last epoch.
-- Run C stopped at epoch 20 when Colab disconnected. Its learning rate was already near zero and run D was clearly better, so it was not rerun.
+- The README previously described run C as stopping at epoch 20, but its saved history records 24 epochs; confirm the run chronology with the contributor.
 - The notebook runs did not fix a random seed. The modules use seed 42, so a new run can differ slightly from the numbers above.
 - On a T4 with batch 8 we saw about 60 to 100 plans per second, model time only. The number depends on GPU warmup.
 - After many hours, the Drive mount in Colab can go stale and files look missing. Remounting with `drive.mount('/content/drive', force_remount=True)` fixes it.

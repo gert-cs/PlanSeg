@@ -1,0 +1,4 @@
+{
+  "lora": {"epoch": 10, "threshold": 0.5},
+  "zero_shot": {"epoch": 0, "threshold": 0.25}
+}

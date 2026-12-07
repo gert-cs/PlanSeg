@@ -1,5 +1,7 @@
 # PlanSeg Technical Report
 
+> Historical experiment notes. The team’s final testing and evaluation section is reserved in [FINAL_EVALUATION.md](FINAL_EVALUATION.md).
+
 ## Objective and approach
 
 Floor plans encode structural elements using thin lines, symbols, and enclosed areas. PlanSeg assigns each pixel to background, wall, door, window, or room. We evaluate a learned segmentation model, compare it with a classical image-processing approach, and examine training data selection and augmentation.
@@ -8,7 +10,7 @@ The learned model is U-Net with an ImageNet-pretrained ResNet34 encoder. RGB inp
 
 ## Data and evaluation
 
-Prepared 512-pixel data: [project data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). Access is currently restricted while the read-only link permission is being resolved; the link alone does not guarantee access.
+Prepared 512-pixel data: [project data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). The folder is configured for anyone with the link to view; instructor-side access should still be checked.
 
 CubiCasa5K contains 5,000 floor plans. Its original split has 4,200 training, 400 validation, and 400 test plans. SVG annotations are converted to class-index masks. Images retain aspect ratio when resized to a 512-pixel long edge, with padding on the right and bottom. This retains the full drawing, but small features can become difficult to resolve and padding occupies part of the input.
 
@@ -65,7 +67,3 @@ The original and audited no-augmentation runs have similar peak scores, but the 
 - Door and window pixels are relatively rare and thin. Higher-resolution inputs, loss reweighting, or boundary-oriented evaluation are potential follow-ups, not tested improvements here.
 - Some annotations are incomplete or misplaced. Differences against a mask require source-image and annotation review.
 - SAM results and final code from all teammates require verification before a complete three-method comparison can be claimed.
-
-## Team contributions
-
-Based on available Phase 2 records, Guanyu Tao worked on the U-Net pipeline, evaluation, and analysis; Xueyan Zhang worked on the classical approach; Sicheng Liu worked on the SAM comparison. Teammates should verify and complete these descriptions and supply their final source notebooks and contribution details. Historical work was conducted in Colab, so this repository's commit history alone does not capture all contributions.
