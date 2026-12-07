@@ -6,7 +6,7 @@
 
 Floor plans encode structural elements using thin lines, symbols, and enclosed areas. PlanSeg assigns each pixel to background, wall, door, window, or room. We evaluate a learned segmentation model, compare it with a classical image-processing approach, and examine training data selection and augmentation.
 
-The learned model is U-Net with an ImageNet-pretrained ResNet34 encoder. RGB inputs use ImageNet normalization and the output is a five-class mask. The classical method uses thresholding and morphological operations to estimate structural regions. SAM was explored, but available records are insufficient for a comparable full-test result.
+The learned model in the earlier experiments below is U-Net with an ImageNet-pretrained ResNet34 encoder. RGB inputs use ImageNet normalization and the output is a five-class mask. The classical method uses thresholding and morphological operations to estimate structural regions. The later SAM3 LoRA full-test result is reported in the [README](../README.md#test-set-comparison).
 
 ## Data and evaluation
 
@@ -61,7 +61,7 @@ The original and audited no-augmentation runs have similar peak scores, but the 
 
 ## Discussion: exploratory error analysis
 
-We inspected the three highest- and 15 lowest-scoring U-Net D plans from the original 400-plan test set, including original images, ground truth, and predictions. The cases were selected by score, not sampled randomly, so their frequency cannot be generalized to the test set. The analysis below concerns U-Net D; comparable per-image SAM3 predictions were not available. [Case images](../README.md#u-net-d-best-and-worst-test-cases), [aggregate counts](../results/case_review/unet_d_400_exploratory_metrics.json), and the [analysis script](../scripts/analyze_unet_predictions.py) are available. The script requires the per-plan prediction arrays; these are not currently in the repository.
+We inspected the three highest- and 15 lowest-scoring U-Net D plans from the original 400-plan test set, including original images, ground truth, and predictions. The cases were selected by score, not sampled randomly, so their frequency cannot be generalized to the test set. The analysis below concerns U-Net D; nine selected SAM3 examples are available, but per-image predictions for all 400 were not found. [Case images](../README.md#u-net-d-best-and-worst-test-cases), [aggregate counts](../results/case_review/unet_d_400_exploratory_metrics.json), and the [analysis script](../scripts/analyze_unet_predictions.py) are available. The script requires the per-plan prediction arrays; these are not currently in the repository.
 
 **Incomplete annotations and scope.** Plan 7705 has a confirmed incomplete source annotation: it contains only wall polygons and no door, window, or room annotations. The source wall-edge audit did not flag the missing categories. The team's visual review also identified annotation problems in 1319 and 9223; the precise corrections have not been independently verified. In 1319, the prediction covers an additional dwelling area outside the annotated area. Such a disagreement can reflect either annotation scope or model behavior, and does not by itself establish which is correct.
 
@@ -84,4 +84,4 @@ For a complementary underprediction-only view, class recall is 0.8737 for wall, 
 - Padding rotates along with the drawing in D4 training. This is a possible input-distribution difference, not an established explanation. Examine padding and resolution separately.
 - Door and window pixels are relatively rare and thin. Higher-resolution inputs, loss reweighting, or boundary-oriented evaluation are potential follow-ups, not tested improvements here.
 - Some annotations are incomplete or misplaced. Differences against a mask require source-image and annotation review.
-- SAM results and final code from all teammates require verification before a complete three-method comparison can be claimed.
+- The SAM3 test results and configuration are available, but independent access and an end-to-end GPU reproduction remain unverified.

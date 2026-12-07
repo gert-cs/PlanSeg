@@ -34,8 +34,8 @@ The U-Net D checkpoint is available in the team Drive separately. Its checkpoint
 
 ### SAM3
 
-`sam3_planseg/` contains code extracted from the teammate's executed notebook, including the LoRA model, COCO conversion, evaluator, visualizer and config transformation. The notebook uses fixed text prompts for wall, door, window and room during evaluation; it does not supply test-label-derived boxes or clicks. Actual SAM3 training and evaluation require the missing original team configuration, checkpoint and environment artifacts listed in `sam3_planseg/README.md`. The source archive is not an independently verified end-to-end reproduction.
+`sam3_planseg/` contains code extracted from the teammate's executed notebook, including the LoRA model, COCO conversion, evaluator, visualizer and config transformation. The notebook uses fixed text prompts for wall, door, window and room during evaluation; it does not supply test-label-derived boxes or clicks. The generated and resolved run configurations and epoch 5/10 checkpoints are in the [shared experiment folder](https://drive.google.com/drive/folders/1mc8QASlI1VnroD7ivI8NZVy5XUBQchDJ); the earlier input template has not been located. The source archive is not an independently verified end-to-end reproduction.
 
 ## Checks
 
-The U-Net CPU unit suite tests losses, metrics and checkpoint/resume behavior. The classical command-line tools were run on three stored test examples and compared against earlier per-image reference results. The SAM3 extracted scripts were syntax-checked only. Full GPU retraining, an independently accessible SAM3 checkpoint, and teacher-side data access remain to be checked.
+The U-Net CPU unit suite tests losses, metrics and checkpoint/resume behavior. The classical command-line tools were run on three stored test examples and compared against earlier per-image reference results. The SAM3 extracted scripts were syntax-checked only. Full GPU retraining, independent access to the shared SAM3 checkpoints, and teacher-side data access remain to be checked.

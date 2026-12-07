@@ -22,9 +22,33 @@ The original split contains 4,200 training, 400 validation, and 400 test plans. 
 
 ## Methods
 
-The classical baseline uses image processing to estimate structural regions. U-Net D uses an ImageNet-pretrained ResNet34 encoder and a cross-entropy plus Dice objective; its checkpoint was selected using validation foreground mIoU. SAM3 was adapted with LoRA using 500 training plans for 10 epochs. Its validation-selected checkpoint and threshold were applied to the original test set. SAM3 uses text prompts for each class and assigns overlapping predictions by confidence; it does not use ground-truth clicks at test time.
+### Task and preprocessing
 
-For dataset-level evaluation, we sum the pixel confusion matrix across the test set, compute IoU for each foreground class, and average the four class IoUs. Training settings differ across methods. See the [implementation guide](docs/IMPLEMENTATION.md) and [SAM3 source archive](sam3_planseg/README.md) for details and reproduction limits.
+Each input is a floor-plan image and each output is a five-class semantic mask. Source vector annotations are mapped to background, wall, door, window, and room. Prepared images preserve aspect ratio, are resized to a 512-pixel long edge, and are padded on the right or bottom to 512 × 512. The mask uses the same coordinates and integer class IDs. The data interface applies the selected training/validation policy without changing the source labels.
+
+### Classical image processing
+
+The classical method uses thresholding and morphological operations to find candidate walls and openings and estimate room regions. It produces the same five class IDs as the learned models. The implementation and evaluation commands are in [classical](classical/); it serves as a reference rather than a trained model.
+
+### U-Net D
+
+U-Net D uses a U-Net decoder and an ImageNet-pretrained ResNet34 encoder. It normalizes RGB inputs using ImageNet statistics and predicts five per-pixel class logits. The run used the audited selection of 3,838 training and 371 validation plans, with no geometric augmentation.
+
+Training used batch size 8, AdamW with learning rate 0.0003 and weight decay 0.0001, mixed precision, one warmup epoch, and cosine learning-rate decay. The objective adds cross-entropy to soft Dice loss averaged over the four foreground classes. Training ran for 24 epochs; the checkpoint with the best validation foreground mIoU was selected. The original notebook did not fix a seed, so this is a single run, not an estimate of run-to-run variability.
+
+### SAM3 LoRA
+
+SAM3 fine-tuning used 500 training plans and 50 validation plans selected by drawing style with seed 42; testing used the original 400-plan test split. The reconstructed split matches the [original manifest](results/sam3_lora/splits.json) in all IDs and their order. For training, each connected component of a foreground class mask is converted into a COCO-style instance mask and bounding box.
+
+The run adapted SAM3 using LoRA with rank 16 and alpha 32. It trained for 10 epochs on an A100 using batch size 1, AdamW with learning rate 0.0001 and weight decay 0.01, and BF16 mixed precision. The recorded SAM3 configuration uses resolution 1008 and includes box, classification, mask, and Dice loss components. These losses differ from U-Net's objective, so their raw loss values are not comparable.
+
+For validation, epochs 5 and 10 and confidence thresholds 0.25 and 0.5 were compared on the 50 validation plans. Epoch 10 and threshold 0.5 had the highest validation foreground mIoU and were frozen for the 400-plan test. The evaluator uses the text prompts `wall`, `door`, `window`, and `room`: for overlapping masks it keeps the class with the highest confidence at each pixel, and labels pixels below threshold as background. It does not use ground-truth clicks or boxes at test time. The unmodified SAM3 baseline was independently threshold-selected on the same validation subset.
+
+### Metrics and comparison
+
+For dataset-level evaluation, pixel counts are summed into a confusion matrix over the full test set. For each class, IoU is the intersection of predicted and labeled pixels divided by their union; foreground mIoU is the mean of the four foreground class IoUs. Per-image case scores use a different aggregation, described below. The models differ in architecture, training size, and optimization settings, so the comparison does not isolate architecture or data efficiency.
+
+See the [implementation guide](docs/IMPLEMENTATION.md), [SAM3 source archive](sam3_planseg/README.md), and [original SAM3 experiment folder](https://drive.google.com/drive/folders/1mc8QASlI1VnroD7ivI8NZVy5XUBQchDJ). The folder includes checkpoints, configurations, split lists, and nine selected example predictions. Access has been verified for the project account, but independent access and an end-to-end rerun have not been verified.
 
 ## Results
 
@@ -39,19 +63,22 @@ The results below use the original 400 test plans. The models differ in training
 | Classical image processing | 0.301 |
 | Earlier U-Net, 3 epochs | 0.619 |
 | U-Net D | 0.7903 |
+| SAM3, zero-shot text prompts | 0.0977 |
 | SAM3 LoRA | 0.7631 |
 
 On the original 400-plan test set, the same set used in Phase 2, foreground mean IoU went from 0.619 to 0.790. Doors improved the most.
 
 The final U-Net D result includes all 400 plans, including `high_quality_architectural_7705`, whose source annotation is incomplete. This makes the comparison against its ground truth unfair for that case. The final SAM3 LoRA result on the same original 400-plan set is foreground mIoU 0.7631; see [the SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view) for its evaluation and text-prompt fusion policy.
 
-| Class | Phase 2 U-Net | Phase 3 U-Net |
-|---|---|---|
-| wall | 0.670 | 0.775 |
-| door | 0.372 | 0.689 |
-| window | 0.524 | 0.760 |
-| room | 0.911 | 0.938 |
-| mean (4 classes) | 0.619 | 0.790 |
+| Class | Earlier U-Net | U-Net D | SAM3 LoRA |
+|---|---:|---:|---:|
+| wall | 0.670 | 0.775 | 0.761 |
+| door | 0.372 | 0.689 | 0.626 |
+| window | 0.524 | 0.760 | 0.748 |
+| room | 0.911 | 0.938 | 0.917 |
+| mean (4 classes) | 0.619 | 0.790 | 0.763 |
+
+The SAM3 zero-shot number applies only to the recorded text prompts, threshold selection, and mask-fusion policy; it is not a general measure of SAM3's capabilities. Its [test metrics](results/sam3_lora/test_epoch0_threshold0.25.json), the [LoRA test metrics](results/sam3_lora/test_epoch10_threshold0.5.json), and [validation selection](results/sam3_lora/selection.json) are available. Nine selected SAM3 examples have [per-image metrics](results/sam3_lora/selected_case_metrics.csv); these examples are not the best and worst across all 400 plans.
 
 By drawing style on the same 400 plans: clean 0.840, colorful 0.821, architectural 0.770. On the cleaned 373-plan test subset the score is 0.797. That subset is filtered from the original test set, so it is a reference number and not a new independent test.
 
@@ -90,7 +117,7 @@ The ground-truth and prediction panels blend 20% of the original image with 80% 
 
 ## Discussion
 
-We inspected the three highest- and 15 lowest-scoring U-Net D test plans. These cases were selected by score rather than sampled randomly, so they cannot establish how common a failure mode is. Comparable SAM3 per-image predictions were unavailable.
+We inspected the three highest- and 15 lowest-scoring U-Net D test plans. These cases were selected by score rather than sampled randomly, so they cannot establish how common a failure mode is. Nine selected SAM3 examples are available, but predictions for all 400 plans were not found, so the same SAM3 ranking is unavailable.
 
 **Incomplete annotations.** Plan 7705 has a confirmed incomplete source annotation. In 6269, the GT mask has no room pixels; omitting room changes its per-image mIoU from 0.4917 to 0.6557. This shows sensitivity to the provided mask, but does not by itself establish the correct annotation or true model accuracy. The team also identified annotation problems in 1319 and 9223; the exact corrections have not been independently verified.
 
@@ -106,11 +133,11 @@ The full [exploratory analysis](docs/REPORT.md#discussion-exploratory-error-anal
 
 ## Limitations
 
-The original test set was involved in earlier data auditing and includes known annotation errors. The model comparisons use different training setups and single runs. SAM3 checkpoints and some original runtime artifacts are not yet available for full reproduction. The effect of removing 7705 is reported separately in the [appendix](#appendix-7705-sensitivity-analysis); it is not an estimate of the unknown true score.
+The original test set was involved in earlier data auditing and includes known annotation errors. The model comparisons use different training setups and single runs. SAM3 checkpoints and configurations are in the shared experiment folder, but independent access and a full reproduction remain unverified. The effect of removing 7705 is reported separately in the [appendix](#appendix-7705-sensitivity-analysis); it is not an estimate of the unknown true score.
 
 ## Implementation guide
 
-See [implementation and data documentation](docs/IMPLEMENTATION.md) for architecture, preprocessing, data structure, dependencies, and reproducibility limits. The SAM3 source and its missing original runtime artifacts are documented in [SAM3 source archive](sam3_planseg/README.md). [Final testing and evaluation](docs/FINAL_EVALUATION.md) is reserved for the team to complete.
+See [implementation and data documentation](docs/IMPLEMENTATION.md) for architecture, preprocessing, data structure, dependencies, and reproducibility limits. The SAM3 source and shared runtime artifacts are documented in [SAM3 source archive](sam3_planseg/README.md). [Final testing and evaluation](docs/FINAL_EVALUATION.md) is reserved for the team to complete.
 
 ## Setup and reproduction
 
@@ -141,7 +168,7 @@ python -m classical.evaluate --predictions /tmp/planseg-predictions --masks /pat
 
 ### SAM3
 
-The extracted source and archived notebook are in `sam3_planseg/` and `notebooks/PlanSeg_SAM3_source.ipynb`. The original team training configuration and checkpoint are still needed for full reproduction; see [SAM3 setup and missing artifacts](sam3_planseg/README.md).
+The extracted source and archived notebook are in `sam3_planseg/` and `notebooks/PlanSeg_SAM3_source.ipynb`. The original experiment configuration, split list, and checkpoints are in the [shared SAM3 folder](https://drive.google.com/drive/folders/1mc8QASlI1VnroD7ivI8NZVy5XUBQchDJ). Paths and provider-gated SAM3 base weights still need setup; see [SAM3 setup and verification status](sam3_planseg/README.md).
 
 ## Repository guide
 
