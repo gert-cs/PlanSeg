@@ -10,9 +10,13 @@ The [technical report](docs/REPORT.md) contains historical methods, exploratory 
 
 The following plots show training loss for the two final models, U-Net D and fine-tuned SAM3. Loss is not test performance, and the two models use different loss functions and scales.
 
-![U-Net D training loss over 24 epochs](results/training_curves/phase3_unet_d_loss.svg)
-
-![SAM3 LoRA training loss over ten epochs](results/training_curves/sam3_lora_loss.svg)
+<table>
+  <tr><th>U-Net D</th><th>SAM3 LoRA</th></tr>
+  <tr>
+    <td><img src="results/training_curves/phase3_unet_d_loss.svg" alt="U-Net D training loss over 24 epochs"></td>
+    <td><img src="results/training_curves/sam3_lora_loss.svg" alt="SAM3 LoRA training loss over ten epochs"></td>
+  </tr>
+</table>
 
 SAM3 values are the last logged cumulative averages in each epoch, through zero-based batch 480 of 500, rounded as printed. They are not complete-epoch averages. Data were extracted from the [shared SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view). See the [appendix](#appendix-experimental-training-curves) for other experimental runs, data, and plotting code.
 
