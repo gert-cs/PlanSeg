@@ -141,6 +141,10 @@ See [implementation and data documentation](docs/IMPLEMENTATION.md) for architec
 
 ## Setup and reproduction
 
+Two clean Colab notebooks are provided: [U-Net D](notebooks/PlanSeg_UNetD_clean.ipynb) and [SAM3 LoRA](notebooks/PlanSeg_SAM3_clean.ipynb). They contain no cached outputs and require the reader to configure data and weight paths. Both notebooks have been checked for syntax, but have not yet been run end to end in Colab. The archived notebooks retain their saved evidence where available.
+
+The [organized Drive package](https://drive.google.com/drive/folders/1DeJ5XXdcG0aFkBCeSOHhNX0sCiz5lT0c) contains notebook copies, the U-Net checkpoint, selected results, and links to the external dataset and SAM3 artifacts. Access to the package and to each linked external folder must be checked separately.
+
 Use a GPU runtime with Python, PyTorch, torchvision, NumPy, Pillow, matplotlib, and `segmentation-models-pytorch==0.3.3`. The notebooks install the latter and matplotlib; the runtime must provide the remaining packages. ImageNet weights may require a network download.
 
 1. Make the prepared dataset folder available locally or mount Google Drive in Colab. Verify `train/images`, `train/masks`, `val/images`, and `val/masks` exist.
