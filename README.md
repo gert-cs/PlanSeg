@@ -8,19 +8,13 @@ The [technical report](docs/REPORT.md) contains historical methods, exploratory 
 
 ### Training loss curves
 
-The following plots show recorded training loss, not test performance. Different loss functions have different scales: compare trends within a plot, not loss magnitudes across plots. The runs are single experiments without uncertainty estimates.
+The following plots show training loss for the two final models, U-Net D and fine-tuned SAM3. Loss is not test performance, and the two models use different loss functions and scales.
 
-![Exploratory U-Net training loss for three 24-epoch runs](results/training_curves/exploratory_unet_loss.svg)
-
-![Phase 3 U-Net cross-entropy training loss for runs A and C](results/training_curves/phase3_unet_ce_loss.svg)
-
-![Phase 3 U-Net cross-entropy plus Dice training loss for run D and a possible run B](results/training_curves/phase3_unet_ce_dice_loss.svg)
-
-The short CE + Dice run is a possible B run found in shared storage; its identity and reason for stopping are unconfirmed. Only three epochs were recorded.
+![U-Net D training loss over 24 epochs](results/training_curves/phase3_unet_d_loss.svg)
 
 ![SAM3 LoRA training loss over ten epochs](results/training_curves/sam3_lora_loss.svg)
 
-SAM3 values are the last logged cumulative averages in each epoch, through zero-based batch 480 of 500, rounded as printed. They are not complete-epoch averages. Data were extracted from the [shared SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view); the extracted values and plotting script are in [training curves](results/training_curves/) and [plot_training_curves.py](scripts/plot_training_curves.py). The earlier 3-epoch ablation result files do not contain complete histories and are omitted.
+SAM3 values are the last logged cumulative averages in each epoch, through zero-based batch 480 of 500, rounded as printed. They are not complete-epoch averages. Data were extracted from the [shared SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view). See the [appendix](#appendix-experimental-training-curves) for other experimental runs, data, and plotting code.
 
 ## Data
 
@@ -145,3 +139,15 @@ Training takes about 50 minutes on a T4. The trained D model is too large for Gi
 - The notebook runs did not fix a random seed. The modules use seed 42, so a new run can differ slightly from the numbers above.
 - On a T4 with batch 8 we saw about 60 to 100 plans per second, model time only. The number depends on GPU warmup.
 - After many hours, the Drive mount in Colab can go stale and files look missing. Remounting with `drive.mount('/content/drive', force_remount=True)` fixes it.
+
+## Appendix: experimental training curves
+
+These single-run exploratory experiments use different settings. The curves show training loss, not test performance.
+
+![Exploratory U-Net training loss for three 24-epoch runs](results/training_curves/exploratory_unet_loss.svg)
+
+![Phase 3 U-Net cross-entropy training loss for runs A and C](results/training_curves/phase3_unet_ce_loss.svg)
+
+![Phase 3 U-Net cross-entropy plus Dice training loss for run D and a possible run B](results/training_curves/phase3_unet_ce_dice_loss.svg)
+
+The short CE + Dice run is a possible B run found in shared storage; its identity and reason for stopping are unconfirmed. Only three epochs were recorded. The earlier 3-epoch ablation result files do not contain complete histories and are omitted. Extracted values and plotting code are available in [training curves](results/training_curves/) and [plot_training_curves.py](scripts/plot_training_curves.py).

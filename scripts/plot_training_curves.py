@@ -74,6 +74,9 @@ if __name__ == "__main__":
          [("A", points("results/unet_phase3/exp_A/history.json", zero_based=True), "#0072b2", ""),
           ("C", points("results/unet_phase3/exp_C/history.json", zero_based=True), "#d55e00", "7 4")], .7, .1, 24)
     b = [(int(r["epoch"]), float(r["train_loss"])) for r in rows("possible_b_loss.csv")]
+    plot("phase3_unet_d_loss.svg", "U-Net D: training loss",
+         "Cross-entropy + Dice; 24 epochs",
+         [("U-Net D", points("results/unet_phase3/exp_D/history.json", zero_based=True), "#0072b2", "")], 1.5, .3, 24)
     plot("phase3_unet_ce_dice_loss.svg", "Phase 3 U-Net: cross-entropy + Dice training loss",
          "D: 24 epochs; possible B: only three epochs found",
          [("D", points("results/unet_phase3/exp_D/history.json", zero_based=True), "#0072b2", ""),

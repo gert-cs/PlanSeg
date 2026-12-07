@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455" role="img">
+<title>U-Net D: training loss</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#182638">
+<text x="86" y="31" font-size="22" font-weight="bold">U-Net D: training loss</text>
+<text x="86" y="55" font-size="14" fill="#4b5563">Cross-entropy + Dice; 24 epochs</text>
+<line x1="86" y1="385.00" x2="964" y2="385.00" stroke="#e1e5eb"/>
+<text x="76" y="390.00" font-size="13" text-anchor="end">0</text>
+<line x1="86" y1="328.00" x2="964" y2="328.00" stroke="#e1e5eb"/>
+<text x="76" y="333.00" font-size="13" text-anchor="end">0.3</text>
+<line x1="86" y1="271.00" x2="964" y2="271.00" stroke="#e1e5eb"/>
+<text x="76" y="276.00" font-size="13" text-anchor="end">0.6</text>
+<line x1="86" y1="214.00" x2="964" y2="214.00" stroke="#e1e5eb"/>
+<text x="76" y="219.00" font-size="13" text-anchor="end">0.9</text>
+<line x1="86" y1="157.00" x2="964" y2="157.00" stroke="#e1e5eb"/>
+<text x="76" y="162.00" font-size="13" text-anchor="end">1.2</text>
+<line x1="86" y1="100.00" x2="964" y2="100.00" stroke="#e1e5eb"/>
+<text x="76" y="105.00" font-size="13" text-anchor="end">1.5</text>
+<text x="86.00" y="408" font-size="13" text-anchor="middle">1</text>
+<text x="238.70" y="408" font-size="13" text-anchor="middle">5</text>
+<text x="429.57" y="408" font-size="13" text-anchor="middle">10</text>
+<text x="620.43" y="408" font-size="13" text-anchor="middle">15</text>
+<text x="811.30" y="408" font-size="13" text-anchor="middle">20</text>
+<text x="964.00" y="408" font-size="13" text-anchor="middle">24</text>
+<path d="M 86 100 V 385 H 964" fill="none" stroke="#475569"/>
+<text x="525.0" y="443" font-size="15" text-anchor="middle">Epoch (1-based)</text>
+<text x="19" y="242.5" font-size="15" text-anchor="middle" transform="rotate(-90 19 242.5)">Training loss</text>
+<polyline points="86.00,128.95 124.17,299.75 162.35,326.12 200.52,334.13 238.70,338.05 276.87,341.91 315.04,346.38 353.22,347.30 391.39,348.53 429.57,351.35 467.74,353.51 505.91,355.24 544.09,357.07 582.26,358.67 620.43,359.50 658.61,360.93 696.78,362.30 734.96,363.57 773.13,364.64 811.30,365.68 849.48,366.58 887.65,367.22 925.83,367.65 964.00,367.78" fill="none" stroke="#0072b2" stroke-width="3" stroke-dasharray=""/>
+<circle cx="86.00" cy="128.95" r="2.8" fill="#0072b2"/>
+<circle cx="124.17" cy="299.75" r="2.8" fill="#0072b2"/>
+<circle cx="162.35" cy="326.12" r="2.8" fill="#0072b2"/>
+<circle cx="200.52" cy="334.13" r="2.8" fill="#0072b2"/>
+<circle cx="238.70" cy="338.05" r="2.8" fill="#0072b2"/>
+<circle cx="276.87" cy="341.91" r="2.8" fill="#0072b2"/>
+<circle cx="315.04" cy="346.38" r="2.8" fill="#0072b2"/>
+<circle cx="353.22" cy="347.30" r="2.8" fill="#0072b2"/>
+<circle cx="391.39" cy="348.53" r="2.8" fill="#0072b2"/>
+<circle cx="429.57" cy="351.35" r="2.8" fill="#0072b2"/>
+<circle cx="467.74" cy="353.51" r="2.8" fill="#0072b2"/>
+<circle cx="505.91" cy="355.24" r="2.8" fill="#0072b2"/>
+<circle cx="544.09" cy="357.07" r="2.8" fill="#0072b2"/>
+<circle cx="582.26" cy="358.67" r="2.8" fill="#0072b2"/>
+<circle cx="620.43" cy="359.50" r="2.8" fill="#0072b2"/>
+<circle cx="658.61" cy="360.93" r="2.8" fill="#0072b2"/>
+<circle cx="696.78" cy="362.30" r="2.8" fill="#0072b2"/>
+<circle cx="734.96" cy="363.57" r="2.8" fill="#0072b2"/>
+<circle cx="773.13" cy="364.64" r="2.8" fill="#0072b2"/>
+<circle cx="811.30" cy="365.68" r="2.8" fill="#0072b2"/>
+<circle cx="849.48" cy="366.58" r="2.8" fill="#0072b2"/>
+<circle cx="887.65" cy="367.22" r="2.8" fill="#0072b2"/>
+<circle cx="925.83" cy="367.65" r="2.8" fill="#0072b2"/>
+<circle cx="964.00" cy="367.78" r="2.8" fill="#0072b2"/>
+<line x1="101" y1="115" x2="129" y2="115" stroke="#0072b2" stroke-width="3" stroke-dasharray=""/>
+<text x="137" y="119" font-size="13" >U-Net D</text>
+</g></svg>
