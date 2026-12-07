@@ -4,7 +4,7 @@ PlanSeg is a CS 5330 Pattern Recognition and Computer Vision team capstone that 
 
 ## Results and documentation
 
-The [technical report](docs/REPORT.md) contains historical methods, exploratory results, and limitations. On the original 400-image test split, the earlier 3-epoch U-Net obtained foreground mIoU 0.619 and the classical method 0.301. A later 24-epoch exploratory comparison obtained validation mIoU 0.7613 without augmentation and 0.7225 with random rotation and reflection on 371 audited plans. These use different experiments and splits; the 24-epoch models have not been evaluated on an independent test set.
+The [technical report](docs/REPORT.md) contains historical methods, exploratory results, limitations, and a [discussion of possible error sources](docs/REPORT.md#discussion-exploratory-error-analysis). On the original 400-image test split, the earlier 3-epoch U-Net obtained foreground mIoU 0.619 and the classical method 0.301. A later 24-epoch exploratory comparison obtained validation mIoU 0.7613 without augmentation and 0.7225 with random rotation and reflection on 371 audited plans. These use different experiments and splits; the 24-epoch models have not been evaluated on an independent test set.
 
 ### Training loss curves
 

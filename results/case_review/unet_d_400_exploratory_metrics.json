@@ -1,0 +1,82 @@
+{
+  "n": 400,
+  "description": "Dataset-level pixel confusion matrix; rows are ground truth, columns are prediction.",
+  "classes": [
+    "background",
+    "wall",
+    "door",
+    "window",
+    "room"
+  ],
+  "confusion_matrix": [
+    [
+      59420685,
+      248241,
+      9604,
+      35411,
+      869758
+    ],
+    [
+      249749,
+      5000204,
+      14871,
+      44809,
+      413573
+    ],
+    [
+      6763,
+      17325,
+      413857,
+      6600,
+      65380
+    ],
+    [
+      39656,
+      73086,
+      4033,
+      1003359,
+      62009
+    ],
+    [
+      477926,
+      389786,
+      62596,
+      50936,
+      35877383
+    ]
+  ],
+  "iou": {
+    "background": 0.968429307749058,
+    "wall": 0.7750278843655973,
+    "door": 0.6885807506792517,
+    "window": 0.7601786197277216,
+    "room": 0.9374966079248752
+  },
+  "recall": {
+    "background": 0.9808031860187342,
+    "wall": 0.8736718545514525,
+    "door": 0.8116036672059617,
+    "window": 0.8487627977325924,
+    "room": 0.973378172768074
+  },
+  "miou_wall_door_window": 0.7412624182575236,
+  "miou_all_foreground": 0.7903209656743615,
+  "macro_recall_wall_door_window": 0.8446794398300023,
+  "macro_recall_all_foreground": 0.8768541230645202,
+  "zero_gt_pixels_by_class": {
+    "wall": [],
+    "door": [
+      "high_quality_750",
+      "high_quality_architectural_6631",
+      "high_quality_architectural_7705"
+    ],
+    "window": [
+      "colorful_13181",
+      "high_quality_architectural_7705"
+    ],
+    "room": [
+      "high_quality_architectural_6269",
+      "high_quality_architectural_7705"
+    ]
+  }
+}
