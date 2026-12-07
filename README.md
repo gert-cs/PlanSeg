@@ -85,6 +85,8 @@ Owner: Xueyan Zhang. The code is in `unet/`, the tests in `tests/`, and the run 
 
 On the original 400-plan test set, the same set used in Phase 2, foreground mean IoU went from 0.619 to 0.790. Doors improved the most.
 
+The final U-Net D result includes all 400 plans, including `high_quality_architectural_7705`, whose source annotation is incomplete. This makes the comparison against its ground truth unfair for that case. The final SAM3 LoRA result on the same original 400-plan set is foreground mIoU 0.7631; see [the SAM3 notebook](https://drive.google.com/file/d/14H5g0zf3hr-8tCi-r1hzM8BSRwyJsZXA/view) for its evaluation and text-prompt fusion policy.
+
 | Class | Phase 2 U-Net | Phase 3 U-Net |
 |---|---|---|
 | wall | 0.670 | 0.775 |
@@ -94,6 +96,25 @@ On the original 400-plan test set, the same set used in Phase 2, foreground mean
 | mean (4 classes) | 0.619 | 0.790 |
 
 By drawing style on the same 400 plans: clean 0.840, colorful 0.821, architectural 0.770. On the cleaned 373-plan test subset the score is 0.797. That subset is filtered from the original test set, so it is a reference number and not a new independent test.
+
+### U-Net D: best and worst test cases
+
+The table ranks individual plans by foreground mIoU on the original 400-plan test set. For each image, classes with an empty prediction-and-ground-truth union are excluded. This per-image score differs from the dataset-level score, which first accumulates pixel counts across images.
+
+| Datapt# | Group | Rank | Per-image mIoU |
+|---|---|---:|---:|
+| colorful_3598 | Best | 1 | 0.9607 |
+| high_quality_8230 | Best | 2 | 0.9468 |
+| high_quality_architectural_1856 | Best | 3 | 0.9427 |
+| high_quality_architectural_7705 | Worst | 1 | 0.1168 |
+| high_quality_architectural_3527 | Worst | 2 | 0.3308 |
+| high_quality_architectural_5135 | Worst | 3 | 0.3532 |
+
+![U-Net D best three test cases, original image, ground truth, and prediction](results/case_review/unet_d_best.png)
+
+![U-Net D worst three test cases, including the incompletely annotated 7705](results/case_review/unet_d_worst.png)
+
+The ground-truth and prediction panels blend 20% of the original image with 80% of the colored mask. The original annotation for 7705 contains only seven wall polygons and no door, window, or room annotations. Its low score therefore reflects incomplete ground truth as well as any model errors; it is not a fair assessment of that case. The wall-edge audit did not detect this missing-annotation problem. The later default audited selection explicitly excludes 7705, but automatic data-quality detection needs improvement. Other annotation issues may remain undetected; their frequency and severity are unknown. See the [7705 sensitivity analysis](#appendix-7705-sensitivity-analysis).
 
 ### Experiments
 
@@ -143,6 +164,20 @@ Training takes about 50 minutes on a T4. The trained D model is too large for Gi
 - The notebook runs did not fix a random seed. The modules use seed 42, so a new run can differ slightly from the numbers above.
 - On a T4 with batch 8 we saw about 60 to 100 plans per second, model time only. The number depends on GPU warmup.
 - After many hours, the Drive mount in Colab can go stale and files look missing. Remounting with `drive.mount('/content/drive', force_remount=True)` fixes it.
+
+## Appendix: 7705 sensitivity analysis
+
+The final U-Net D score above uses all 400 original test plans. As a diagnostic only, we removed 7705 and recalculated class IoUs from [pixel-level confusion matrices](results/case_review/unet_d_7705_confusion.json) summed over the remaining 399 plans. This does not correct its annotation and does not create an independent test set.
+
+| Class | Original 400 | Excluding 7705: 399 |
+|---|---:|---:|
+| Wall | 0.7750 | 0.7757 |
+| Door | 0.6886 | 0.6900 |
+| Window | 0.7602 | 0.7614 |
+| Room | 0.9375 | 0.9396 |
+| Foreground mIoU | 0.7903 | 0.7917 |
+
+Excluding this one case raises U-Net D foreground mIoU by approximately 0.00134, or 0.13 percentage points. This measures sensitivity to removing 7705, not the difference from the unknown true score: its corrected ground truth and the full extent of other labeling errors are not known. The 399-plan result is not directly comparable to SAM3's reported 400-plan result; SAM3's per-image prediction for 7705 was not available for this calculation.
 
 ## Appendix: experimental training curves
 
