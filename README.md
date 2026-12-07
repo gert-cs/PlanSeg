@@ -42,3 +42,70 @@ The reported runs used RTX A5000, seed 42, batch size 8, Adam at 0.001, cross-en
 - `results/`: selected earlier metric summaries; the report includes the 24-epoch comparison curve.
 
 Full datasets and model checkpoints are not stored in Git. Some Phase 2 method code remains in team Colab notebooks; access and complete reproduction of every method still need verification.
+
+## Phase 3 U-Net
+
+Owner: Xueyan Zhang. The code is in `unet/`, the tests in `tests/`, and the run results in `results/unet_phase3/`. It reads data through the shared data interface in `data_pipeline/handoff` and does not change it.
+
+### Result
+
+On the original 400-plan test set, the same set used in Phase 2, foreground mean IoU went from 0.619 to 0.790. Doors improved the most.
+
+| Class | Phase 2 U-Net | Phase 3 U-Net |
+|---|---|---|
+| wall | 0.670 | 0.775 |
+| door | 0.372 | 0.689 |
+| window | 0.524 | 0.760 |
+| room | 0.911 | 0.938 |
+| mean (4 classes) | 0.619 | 0.790 |
+
+By drawing style on the same 400 plans: clean 0.840, colorful 0.821, architectural 0.770. On the cleaned 373-plan test subset the score is 0.797. That subset is filtered from the original test set, so it is a reference number and not a new independent test.
+
+### Experiments
+
+All runs use a ResNet34 U-Net with ImageNet weights, AdamW, learning rate 3e-4, batch size 8, one warmup epoch then cosine decay, and mixed precision on a Colab T4. The best epoch is picked by foreground mean IoU on the cleaned validation set (371 plans).
+
+| Run | Augmentation | Loss | Epochs | Best val mIoU | Door IoU |
+|---|---|---|---|---|---|
+| A | D4 rotation and mirror | cross entropy | 15 | 0.725 | 0.567 |
+| C | none | cross entropy | 20 | 0.778 | 0.654 |
+| D | none | cross entropy + Dice | 24 | 0.800 | 0.696 |
+
+Run D is the final model. Three things we learned. Augmentation hurt at this training length, which matches the 24-epoch runs in `notebooks/PlanSeg_runpod_24epoch_*.ipynb`. Adding Dice loss gave about 2 more points of mean IoU and 4 more on doors, and doors were learned much sooner, because Dice is averaged per class and a small class is not drowned out by background and rooms. And 24 epochs were enough: D peaked at epoch 15 and validation stayed flat after that while training loss kept falling.
+
+### Modules
+
+| File | What it does |
+|---|---|
+| `unet/model.py` | Builds the U-Net and applies ImageNet normalization. The data interface does not normalize, so this is the only place it happens. |
+| `unet/losses.py` | Cross entropy, class-weighted cross entropy and cross entropy + Dice. |
+| `unet/metrics.py` | Confusion matrix, per-class IoU and Dice, and foreground mean IoU, with the same definitions as Phase 2. |
+| `unet/train.py` | Training loop with mixed precision, warmup and cosine schedule, a checkpoint every epoch so a cut run can resume, best model by validation mIoU, and early stopping. |
+| `unet/evaluate.py` | Scores a checkpoint on cleaned validation, cleaned test and the original 400-plan test, by class and by drawing style. |
+| `unet/configs/exp_*.json` | Settings of runs A, C and D. Anything not listed uses the defaults in `train.py`. |
+
+Each run folder in `results/unet_phase3/` has `config.json` and `history.json` with per-epoch scores, and run D also has `test_metrics.json`. The experiments were first run in `notebooks/PlanSeg_unet_phase3.ipynb` and the code was then moved into the modules. Running `evaluate.py` on the saved D model gives the same scores as the notebook.
+
+### Setup, tests and reproduction
+
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install numpy torch pytest segmentation-models-pytorch
+    python -m pytest tests -v
+
+The 14 tests run on CPU and need no data. They check the metrics on hand-made examples, the losses, and a short training run with a tiny model that must save checkpoints and resume from them.
+
+To reproduce run D on Colab, use a T4 GPU runtime, mount Google Drive, clone the repo, and run:
+
+    python -m unet.train --config unet/configs/exp_D.json --data-root /content/drive/MyDrive/PlanSeg/data/cubicasa5k_512_v2 --out-root /content/drive/MyDrive/PlanSeg/results/unet_phase3
+    python -m unet.evaluate --checkpoint /content/drive/MyDrive/PlanSeg/results/unet_phase3/r34_lr3e-4_ce_dice_24ep_noaug/best.pt --data-root /content/drive/MyDrive/PlanSeg/data/cubicasa5k_512_v2 --out results/unet_phase3/exp_D/test_metrics.json
+
+Training takes about 50 minutes on a T4. The trained D model is too large for GitHub and is in the shared Drive folder at `PlanSeg/results/unet_phase3/r34_lr3e-4_ce_dice_24ep_noaug/best.pt`.
+
+### Known issues
+
+- Free Colab GPUs disconnect after a few hours. Training saves `last.pt` every epoch, so running the same command again continues from the last epoch.
+- Run C stopped at epoch 20 when Colab disconnected. Its learning rate was already near zero and run D was clearly better, so it was not rerun.
+- The notebook runs did not fix a random seed. The modules use seed 42, so a new run can differ slightly from the numbers above.
+- On a T4 with batch 8 we saw about 60 to 100 plans per second, model time only. The number depends on GPU warmup.
+- After many hours, the Drive mount in Colab can go stale and files look missing. Remounting with `drive.mount('/content/drive', force_remount=True)` fixes it.
