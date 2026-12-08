@@ -1,0 +1,1 @@
+"""Classical floor-plan segmentation."""

@@ -1,14 +1,16 @@
 # PlanSeg Technical Report
 
+> Historical experiment notes. The final test-set results are summarized in the [README](../README.md#test-set-comparison).
+
 ## Objective and approach
 
 Floor plans encode structural elements using thin lines, symbols, and enclosed areas. PlanSeg assigns each pixel to background, wall, door, window, or room. We evaluate a learned segmentation model, compare it with a classical image-processing approach, and examine training data selection and augmentation.
 
-The learned model is U-Net with an ImageNet-pretrained ResNet34 encoder. RGB inputs use ImageNet normalization and the output is a five-class mask. The classical method uses thresholding and morphological operations to estimate structural regions. SAM was explored, but available records are insufficient for a comparable full-test result.
+The learned model in the earlier experiments below is U-Net with an ImageNet-pretrained ResNet34 encoder. RGB inputs use ImageNet normalization and the output is a five-class mask. The classical method uses thresholding and morphological operations to estimate structural regions. The later SAM3 LoRA full-test result is reported in the [README](../README.md#test-set-comparison).
 
 ## Data and evaluation
 
-Prepared 512-pixel data: [project data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). Access is currently restricted while the read-only link permission is being resolved; the link alone does not guarantee access.
+Prepared 512-pixel data: [project data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). The folder is configured for anyone with the link to view; instructor-side access should still be checked.
 
 CubiCasa5K contains 5,000 floor plans. Its original split has 4,200 training, 400 validation, and 400 test plans. SVG annotations are converted to class-index masks. Images retain aspect ratio when resized to a 512-pixel long edge, with padding on the right and bottom. This retains the full drawing, but small features can become difficult to resolve and padding occupies part of the input.
 
@@ -57,6 +59,24 @@ In this single-seed comparison, random D4 produced lower foreground mIoU than th
 
 The original and audited no-augmentation runs have similar peak scores, but the original run has more training images and 1,080 more optimization steps over 24 epochs. Four common validation plans have known training duplicates in that original run. Excluding them yields 367-plan mIoUs of 0.7619, 0.7229, and 0.7632 in the same order; checkpoint selection still used all 371. These observations do not isolate the causal effect of filtering. Neither these scores nor the 367-plan recalculation is an independent test result.
 
+## Discussion: exploratory error analysis
+
+We inspected the three highest- and 15 lowest-scoring U-Net D plans from the original 400-plan test set, including original images, ground truth, and predictions. The cases were selected by score, not sampled randomly, so their frequency cannot be generalized to the test set. The analysis below concerns U-Net D; nine selected SAM3 examples are available, but per-image predictions for all 400 were not found. [Case images](../README.md#u-net-d-best-and-worst-test-cases), [aggregate counts](../results/case_review/unet_d_400_exploratory_metrics.json), and the [analysis script](../scripts/analyze_unet_predictions.py) are available. The script requires the per-plan prediction arrays; these are not currently in the repository.
+
+**Incomplete annotations and scope.** Plan 7705 has a confirmed incomplete source annotation: it contains only wall polygons and no door, window, or room annotations. The source wall-edge audit did not flag the missing categories. The team's visual review also identified annotation problems in 1319 and 9223; the precise corrections have not been independently verified. In 1319, the prediction covers an additional dwelling area outside the annotated area. Such a disagreement can reflect either annotation scope or model behavior, and does not by itself establish which is correct.
+
+Plan 6269 has no room pixels in its GT mask, while the model predicts a large room region. Its per-image foreground mIoU increases from 0.4917 to 0.6557 when the room class is omitted. This supports sensitivity to the existing mask, but does not by itself prove an annotation error or establish the model's true accuracy. Across all 400 masks, exactly two have zero room pixels: 6269 and 7705. Three have zero door pixels, two have zero window pixels, and none have zero wall pixels. A class absent from a mask is not automatically missing incorrectly, and these counts cannot detect partially missing annotations. They do not establish how often room annotations are incomplete relative to other classes.
+
+**Multiple views and projection lines.** One hypothesis is that plans with several floors or views and lines projected from below the cutting plane can be confused with the walls of the current floor. Several low-scoring cases, including 5135, 6652, 4707, and 9223, show multiple views or dense overlapping information. In 6652 the model predicts an extended room region where the GT marks a much smaller area. These cases are consistent with a possible view or boundary interpretation problem, but the 512-pixel images alone do not establish which lines are below-cut-plane projections or whether they caused each error. A controlled review of original drawings and annotation rules is needed.
+
+**Exterior regions and drawing boundaries.** A second hypothesis is that an exterior boundary continuing toward the image frame can appear to enclose an interior region, particularly when surrounding context is missing. Room predictions extend outside some GT regions, including 3527 and 6652, but the present review has not established that a line reaches the drawing frame and causes the extension in these cases. The image alone may also be ambiguous to a human reader. This hypothesis remains plausible but unverified; it should be checked against uncropped source drawings and their annotations.
+
+**Multiple dwellings.** A third hypothesis is that, when a sheet shows multiple units, the annotation may cover only a selected unit while the model predicts additional units. Plan 1319 is consistent with this pattern: the model predicts regions in an additional unit that the GT leaves unmarked. The team identified an annotation issue there, but the intended annotation scope has not been independently established. This observation does not show how often the pattern occurs.
+
+**Alternative metrics.** On the original 400 plans, dataset-level IoU is 0.7750 for wall, 0.6886 for door, 0.7602 for window, and 0.9375 for room. The mean of wall, door, and window IoU is 0.7413; the four-class mean is 0.7903. Removing room from the average reduces the score because room has the highest IoU; it does not prove that the remaining labels are complete. Predictions for wall, door, or window on pixels labeled room still count as false positives for those three classes.
+
+For a complementary underprediction-only view, class recall is 0.8737 for wall, 0.8116 for door, 0.8488 for window, and 0.9734 for room. Mean recall is 0.8447 for wall/door/window and 0.8769 for all four classes. Recall measures recovery of labeled pixels, ignores false positives, and cannot reveal missing ground-truth regions; it must not replace IoU. The metrics are based on accumulated pixel counts before class averaging and describe this test set, not instance-level detection. See the [7705 sensitivity analysis](../README.md#appendix-7705-sensitivity-analysis) for the 399-plan calculation.
+
 ## Limitations and future work
 
 - The 24-epoch experiments have one seed each and no independent test evaluation. Repeat seeds and use a newly held-out set not involved in auditing before making general claims.
@@ -64,8 +84,4 @@ The original and audited no-augmentation runs have similar peak scores, but the 
 - Padding rotates along with the drawing in D4 training. This is a possible input-distribution difference, not an established explanation. Examine padding and resolution separately.
 - Door and window pixels are relatively rare and thin. Higher-resolution inputs, loss reweighting, or boundary-oriented evaluation are potential follow-ups, not tested improvements here.
 - Some annotations are incomplete or misplaced. Differences against a mask require source-image and annotation review.
-- SAM results and final code from all teammates require verification before a complete three-method comparison can be claimed.
-
-## Team contributions
-
-Based on available Phase 2 records, Guanyu Tao worked on the U-Net pipeline, evaluation, and analysis; Xueyan Zhang worked on the classical approach; Sicheng Liu worked on the SAM comparison. Teammates should verify and complete these descriptions and supply their final source notebooks and contribution details. Historical work was conducted in Colab, so this repository's commit history alone does not capture all contributions.
+- The SAM3 test results and configuration are available, but independent access and an end-to-end GPU reproduction remain unverified.

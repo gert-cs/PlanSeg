@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="455" viewBox="0 0 1000 455" role="img">
+<title>Phase 3 U-Net: cross-entropy training loss</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial, sans-serif" fill="#182638">
+<text x="86" y="31" font-size="22" font-weight="bold">Phase 3 U-Net: cross-entropy training loss</text>
+<text x="86" y="55" font-size="14" fill="#4b5563">A: 15 epochs; C: 24 epochs</text>
+<line x1="86" y1="385.00" x2="964" y2="385.00" stroke="#e1e5eb"/>
+<text x="76" y="390.00" font-size="13" text-anchor="end">0</text>
+<line x1="86" y1="344.29" x2="964" y2="344.29" stroke="#e1e5eb"/>
+<text x="76" y="349.29" font-size="13" text-anchor="end">0.1</text>
+<line x1="86" y1="303.57" x2="964" y2="303.57" stroke="#e1e5eb"/>
+<text x="76" y="308.57" font-size="13" text-anchor="end">0.2</text>
+<line x1="86" y1="262.86" x2="964" y2="262.86" stroke="#e1e5eb"/>
+<text x="76" y="267.86" font-size="13" text-anchor="end">0.3</text>
+<line x1="86" y1="222.14" x2="964" y2="222.14" stroke="#e1e5eb"/>
+<text x="76" y="227.14" font-size="13" text-anchor="end">0.4</text>
+<line x1="86" y1="181.43" x2="964" y2="181.43" stroke="#e1e5eb"/>
+<text x="76" y="186.43" font-size="13" text-anchor="end">0.5</text>
+<line x1="86" y1="140.71" x2="964" y2="140.71" stroke="#e1e5eb"/>
+<text x="76" y="145.71" font-size="13" text-anchor="end">0.6</text>
+<line x1="86" y1="100.00" x2="964" y2="100.00" stroke="#e1e5eb"/>
+<text x="76" y="105.00" font-size="13" text-anchor="end">0.7</text>
+<text x="86.00" y="408" font-size="13" text-anchor="middle">1</text>
+<text x="238.70" y="408" font-size="13" text-anchor="middle">5</text>
+<text x="429.57" y="408" font-size="13" text-anchor="middle">10</text>
+<text x="620.43" y="408" font-size="13" text-anchor="middle">15</text>
+<text x="811.30" y="408" font-size="13" text-anchor="middle">20</text>
+<text x="964.00" y="408" font-size="13" text-anchor="middle">24</text>
+<path d="M 86 100 V 385 H 964" fill="none" stroke="#475569"/>
+<text x="525.0" y="443" font-size="15" text-anchor="middle">Epoch (1-based)</text>
+<text x="19" y="242.5" font-size="15" text-anchor="middle" transform="rotate(-90 19 242.5)">Training loss</text>
+<polyline points="86.00,143.38 124.17,307.36 162.35,323.07 200.52,327.09 238.70,332.29 276.87,335.96 315.04,338.62 353.22,341.25 391.39,343.44 429.57,346.61 467.74,348.41 505.91,349.99 544.09,351.22 582.26,352.20 620.43,352.58" fill="none" stroke="#0072b2" stroke-width="3" stroke-dasharray=""/>
+<circle cx="86.00" cy="143.38" r="2.8" fill="#0072b2"/>
+<circle cx="124.17" cy="307.36" r="2.8" fill="#0072b2"/>
+<circle cx="162.35" cy="323.07" r="2.8" fill="#0072b2"/>
+<circle cx="200.52" cy="327.09" r="2.8" fill="#0072b2"/>
+<circle cx="238.70" cy="332.29" r="2.8" fill="#0072b2"/>
+<circle cx="276.87" cy="335.96" r="2.8" fill="#0072b2"/>
+<circle cx="315.04" cy="338.62" r="2.8" fill="#0072b2"/>
+<circle cx="353.22" cy="341.25" r="2.8" fill="#0072b2"/>
+<circle cx="391.39" cy="343.44" r="2.8" fill="#0072b2"/>
+<circle cx="429.57" cy="346.61" r="2.8" fill="#0072b2"/>
+<circle cx="467.74" cy="348.41" r="2.8" fill="#0072b2"/>
+<circle cx="505.91" cy="349.99" r="2.8" fill="#0072b2"/>
+<circle cx="544.09" cy="351.22" r="2.8" fill="#0072b2"/>
+<circle cx="582.26" cy="352.20" r="2.8" fill="#0072b2"/>
+<circle cx="620.43" cy="352.58" r="2.8" fill="#0072b2"/>
+<line x1="101" y1="115" x2="129" y2="115" stroke="#0072b2" stroke-width="3" stroke-dasharray=""/>
+<text x="137" y="119" font-size="13" >A</text>
+<polyline points="86.00,149.90 124.17,317.36 162.35,332.59 200.52,338.89 238.70,344.47 276.87,349.07 315.04,351.90 353.22,353.77 391.39,356.88 429.57,359.97 467.74,360.76 505.91,363.58 544.09,365.41 582.26,366.88 620.43,367.90 658.61,368.52 696.78,369.42 734.96,370.27 773.13,370.93 811.30,371.42 849.48,371.88 887.65,372.20 925.83,372.42 964.00,372.48" fill="none" stroke="#d55e00" stroke-width="3" stroke-dasharray="7 4"/>
+<circle cx="86.00" cy="149.90" r="2.8" fill="#d55e00"/>
+<circle cx="124.17" cy="317.36" r="2.8" fill="#d55e00"/>
+<circle cx="162.35" cy="332.59" r="2.8" fill="#d55e00"/>
+<circle cx="200.52" cy="338.89" r="2.8" fill="#d55e00"/>
+<circle cx="238.70" cy="344.47" r="2.8" fill="#d55e00"/>
+<circle cx="276.87" cy="349.07" r="2.8" fill="#d55e00"/>
+<circle cx="315.04" cy="351.90" r="2.8" fill="#d55e00"/>
+<circle cx="353.22" cy="353.77" r="2.8" fill="#d55e00"/>
+<circle cx="391.39" cy="356.88" r="2.8" fill="#d55e00"/>
+<circle cx="429.57" cy="359.97" r="2.8" fill="#d55e00"/>
+<circle cx="467.74" cy="360.76" r="2.8" fill="#d55e00"/>
+<circle cx="505.91" cy="363.58" r="2.8" fill="#d55e00"/>
+<circle cx="544.09" cy="365.41" r="2.8" fill="#d55e00"/>
+<circle cx="582.26" cy="366.88" r="2.8" fill="#d55e00"/>
+<circle cx="620.43" cy="367.90" r="2.8" fill="#d55e00"/>
+<circle cx="658.61" cy="368.52" r="2.8" fill="#d55e00"/>
+<circle cx="696.78" cy="369.42" r="2.8" fill="#d55e00"/>
+<circle cx="734.96" cy="370.27" r="2.8" fill="#d55e00"/>
+<circle cx="773.13" cy="370.93" r="2.8" fill="#d55e00"/>
+<circle cx="811.30" cy="371.42" r="2.8" fill="#d55e00"/>
+<circle cx="849.48" cy="371.88" r="2.8" fill="#d55e00"/>
+<circle cx="887.65" cy="372.20" r="2.8" fill="#d55e00"/>
+<circle cx="925.83" cy="372.42" r="2.8" fill="#d55e00"/>
+<circle cx="964.00" cy="372.48" r="2.8" fill="#d55e00"/>
+<line x1="101" y1="137" x2="129" y2="137" stroke="#d55e00" stroke-width="3" stroke-dasharray="7 4"/>
+<text x="137" y="141" font-size="13" >C</text>
+</g></svg>
