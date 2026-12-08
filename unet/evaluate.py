@@ -65,17 +65,19 @@ def main(argv=None):
     p.add_argument('--out', required=True, help='JSON file for the results')
     p.add_argument('--encoder', default='resnet34')
     p.add_argument('--policy', default='audit391_dedup_source', help='selection policy of the cleaned splits')
+    p.add_argument('--split', choices=('all', 'test_original_400'), default='all',
+                   help='evaluate all three splits (default) or only the original 400-plan test')
     a = p.parse_args(argv)
 
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     model = build_unet(a.encoder, pretrained=False).to(device)
     model.load_state_dict(torch.load(a.checkpoint, map_location=device))
     pipeline = load_pipeline()
-    sets = {
-        'val_cleaned': pipeline.PlanSegDataset(MANIFEST, Path(a.data_root), 'val', policy=a.policy, augmentation='none'),
-        'test_cleaned': pipeline.PlanSegDataset(MANIFEST, Path(a.data_root), 'test', policy=a.policy, augmentation='none'),
-        'test_original_400': pipeline.PlanSegDataset(MANIFEST, Path(a.data_root), 'test', policy='original', augmentation='none'),
-    }
+    sets = {}
+    if a.split == 'all':
+        sets['val_cleaned'] = pipeline.PlanSegDataset(MANIFEST, Path(a.data_root), 'val', policy=a.policy, augmentation='none')
+        sets['test_cleaned'] = pipeline.PlanSegDataset(MANIFEST, Path(a.data_root), 'test', policy=a.policy, augmentation='none')
+    sets['test_original_400'] = pipeline.PlanSegDataset(MANIFEST, Path(a.data_root), 'test', policy='original', augmentation='none')
     results = {}
     for name, ds in sets.items():
         results[name] = evaluate_dataset(model, ds, device)

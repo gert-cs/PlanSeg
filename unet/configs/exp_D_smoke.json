@@ -1,0 +1,8 @@
+{
+  "run_name": "r34_ce_dice_reproduction_smoke",
+  "loss": "ce_dice",
+  "augmentation": "none",
+  "max_epochs": 1,
+  "batch_size": 2,
+  "limit_train_batches": 2
+}

@@ -17,6 +17,7 @@ The [technical report](docs/REPORT.md) contains historical methods, exploratory 
 - Original dataset: [CubiCasa5K on Zenodo](https://zenodo.org/records/2613548). Check its license before reuse.
 - Prepared 512-pixel images and masks: [shared data folder](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv). The folder is configured for link-viewing; instructor-side access should still be checked.
 - Data interface: [`data_pipeline/handoff/`](data_pipeline/handoff/).
+- Documentation: [Data Card](docs/DATA_CARD.md), [Model Card](docs/MODEL_CARD.md), and [Reproducibility Guide](docs/REPRODUCIBILITY.md).
 
 The original split contains 4,200 training, 400 validation, and 400 test plans. The default audited policy selects 3,838 / 371 / 373 respectively. It excludes candidate problem cases and duplicates without modifying source labels; not all candidates are confirmed errors. Auditing used the full dataset, so filtered validation and test sets are not independent held-out evaluations. Images are resized preserving aspect ratio to a 512-pixel long edge, then padded on the right and bottom. Mask IDs are 0 background, 1 wall, 2 door, 3 window, 4 room. The prepared folder has `train`, `val`, and `test`, each with `images/` and `masks/` PNG files.
 
@@ -26,15 +27,21 @@ The original split contains 4,200 training, 400 validation, and 400 test plans. 
 
 Each input is a floor-plan image and each output is a five-class semantic mask. Source vector annotations are mapped to background, wall, door, window, and room. Prepared images preserve aspect ratio, are resized to a 512-pixel long edge, and are padded on the right or bottom to 512 × 512. The mask uses the same coordinates and integer class IDs. The data interface applies the selected training/validation policy without changing the source labels.
 
+The [label generator](scripts/planseg_labels.py) paints region polygons first, structural polygons next, and openings last; later layers overwrite earlier ones. The room label includes `Space Outdoor` and `Door None`, so it is not limited to indoor rooms. [The data interface](data_pipeline/handoff/planseg_data.py) reads the [selection manifest](data_pipeline/handoff/planseg_manifest.json), pairs images and masks, and returns RGB floats in 0–1 with integer masks. [U-Net normalization](unet/model.py) applies ImageNet mean and standard deviation once. The [Data Card](docs/DATA_CARD.md) documents counts, license, and label limitations.
+
 ### Classical image processing
 
 The classical method uses thresholding and morphological operations to find candidate walls and openings and estimate room regions. It produces the same five class IDs as the learned models. The implementation and evaluation commands are in [classical](classical/); it serves as a reference rather than a trained model.
+
+The [implementation](classical/model.py) converts RGB to grayscale, applies Otsu-based thresholding and morphology to form walls and gap candidates, estimates interior regions through flood filling or a convex-hull fallback, and classifies opening candidates using their darkness. Parameters are defined in the same file. This is a deterministic rule-based baseline, not a checkpoint trained using epochs.
 
 ### U-Net D
 
 U-Net D uses a U-Net decoder and an ImageNet-pretrained ResNet34 encoder. It normalizes RGB inputs using ImageNet statistics and predicts five per-pixel class logits. The run used the audited selection of 3,838 training and 371 validation plans, with no geometric augmentation.
 
 Training used batch size 8, AdamW with learning rate 0.0003 and weight decay 0.0001, mixed precision, one warmup epoch, and cosine learning-rate decay. The objective adds cross-entropy to soft Dice loss averaged over the four foreground classes. Training ran for 24 epochs; the checkpoint with the best validation foreground mIoU was selected. The original notebook did not fix a seed, so this is a single run, not an estimate of run-to-run variability.
+
+The exact [model and normalization](unet/model.py), [training loop and scheduler](unet/train.py), [configuration](unet/configs/exp_D.json), and [loss implementation](unet/losses.py) are available. For class `c`, soft Dice uses `(2 * sum(p_c * y_c) + 1) / (sum(p_c) + sum(y_c) + 1)`; probabilities and one-hot targets are summed across batch and spatial dimensions. The loss is cross-entropy plus one minus the average Dice of classes 1–4. The trainer writes the best validation checkpoint and a resumable last checkpoint.
 
 ### SAM3 LoRA
 
@@ -44,11 +51,31 @@ The run adapted SAM3 using LoRA with rank 16 and alpha 32. It trained for 10 epo
 
 For validation, epochs 5 and 10 and confidence thresholds 0.25 and 0.5 were compared on the 50 validation plans. Epoch 10 and threshold 0.5 had the highest validation foreground mIoU and were frozen for the 400-plan test. The evaluator uses the text prompts `wall`, `door`, `window`, and `room`: for overlapping masks it keeps the class with the highest confidence at each pixel, and labels pixels below threshold as background. It does not use ground-truth clicks or boxes at test time. The unmodified SAM3 baseline was independently threshold-selected on the same validation subset.
 
+The [split builder](sam3_planseg/build_splits.py), [mask-to-instance conversion](sam3_planseg/convert_train.py), [LoRA adaptation](sam3_planseg/planseg_lora.py), and [evaluator](sam3_planseg/evaluate.py) implement these steps. The [recorded selection](results/sam3_lora/selection.json) and [test metrics](results/sam3_lora/test_epoch10_threshold0.5.json) preserve the reported result. The original generated training configuration and checkpoints are in the shared experiment folder; their access and the SAM3 upstream base weights must be configured separately.
+
 ### Metrics and comparison
 
 For dataset-level evaluation, pixel counts are summed into a confusion matrix over the full test set. For each class, IoU is the intersection of predicted and labeled pixels divided by their union; foreground mIoU is the mean of the four foreground class IoUs. Per-image case scores use a different aggregation, described below. The models differ in architecture, training size, and optimization settings, so the comparison does not isolate architecture or data efficiency.
 
 See the [implementation guide](docs/IMPLEMENTATION.md), [SAM3 source archive](sam3_planseg/README.md), and [original SAM3 experiment folder](https://drive.google.com/drive/folders/1mc8QASlI1VnroD7ivI8NZVy5XUBQchDJ). The folder includes checkpoints, configurations, split lists, and nine selected example predictions. Access has been verified for the project account, but independent access and an end-to-end rerun have not been verified.
+
+### Run evaluation or training
+
+After installing dependencies and setting the paths in the [Reproducibility Guide](docs/REPRODUCIBILITY.md), the U-Net D result can be checked without training:
+
+```bash
+python -m unet.evaluate --checkpoint "$UNET_CHECKPOINT" --data-root "$DATA_ROOT" \
+  --split test_original_400 --out "$OUTPUT_ROOT/unet_original_test.json"
+```
+
+To reproduce the training process, run the full recorded configuration:
+
+```bash
+python -m unet.train --config unet/configs/exp_D.json \
+  --data-root "$DATA_ROOT" --out-root "$OUTPUT_ROOT"
+```
+
+The [one-epoch smoke configuration](unet/configs/exp_D_smoke.json) is only a short pipeline test and does not reproduce the final model. Use a fresh output directory: the trainer resumes when an existing `last.pt` is present. For SAM3, see the [clean notebook](notebooks/PlanSeg_SAM3_clean.ipynb) and the [SAM3 reproduction instructions](docs/REPRODUCIBILITY.md#sam3-lora-evaluation-and-full-training).
 
 ## Results
 

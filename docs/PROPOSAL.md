@@ -29,7 +29,7 @@ Floor plans contain thin lines, small symbols, and variable drawing styles. Thes
 
 ## Candidate data and provenance
 
-CubiCasa5K is the current dataset candidate ([dataset record](https://zenodo.org/records/2613548)). The existing project source manifest records a CC BY-NC-SA 4.0 license. The proposal assets include sample floor plans and a rendered reference mask from the dataset's wall, door, and window polygons. Those assets are illustrations, not model predictions. Verify the license terms, annotation conventions, and permitted course use before experiments or redistribution. The dataset itself is not included in this repository.
+CubiCasa5K is the current dataset candidate ([dataset record](https://zenodo.org/records/2613548)). The upstream [dataset license](https://github.com/CubiCasa/CubiCasa5k/blob/master/LICENSE) identifies CC BY-NC 4.0; an earlier version of this proposal incorrectly included SA. The proposal assets include sample floor plans and a rendered reference mask from the dataset's wall, door, and window polygons. Those assets are illustrations, not model predictions. Verify the license terms, annotation conventions, and permitted course use before experiments or redistribution. The dataset itself is not included in this repository.
 
 The existing `ResPlan` preview is a rendering of vector geometry for inspection. It is not an original raster plan, a validated annotation set, or a model output.
 
