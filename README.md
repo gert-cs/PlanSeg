@@ -135,6 +135,12 @@ The full [exploratory analysis](docs/REPORT.md#discussion-exploratory-error-anal
 
 The original test set was involved in earlier data auditing and includes known annotation errors. The model comparisons use different training setups and single runs. SAM3 checkpoints and configurations are in the shared experiment folder, but independent access and a full reproduction remain unverified. The effect of removing 7705 is reported separately in the [appendix](#appendix-7705-sensitivity-analysis); it is not an estimate of the unknown true score.
 
+## Individual contributions
+
+- **[Guanyu Tao](https://github.com/gert-cs):** Set up the U-Net pipeline; investigated, cleaned, and analyzed the dataset; and designed and ran the exploratory 3-epoch and 24-epoch comparisons.
+- **[Xueyan Zhang](https://github.com/harperz567):** Designed the classical baseline pipeline, ran and analyzed the baseline experiments, and continued the U-Net experiments through the final A, C, and D runs.
+- **Sicheng Liu:** Built the SAM pipeline, fine-tuned SAM3 with LoRA, and analyzed the SAM3 results.
+
 ## Implementation guide
 
 See [implementation and data documentation](docs/IMPLEMENTATION.md) for architecture, preprocessing, data structure, dependencies, and reproducibility limits. The SAM3 source and shared runtime artifacts are documented in [SAM3 source archive](sam3_planseg/README.md). [Final testing and evaluation](docs/FINAL_EVALUATION.md) is reserved for the team to complete.

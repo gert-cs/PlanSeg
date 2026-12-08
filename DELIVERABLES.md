@@ -6,4 +6,4 @@
 - **Technical documentation:** [Implementation and data guide](docs/IMPLEMENTATION.md), [technical report and discussion](docs/REPORT.md), and [SAM3 setup and artifact status](sam3_planseg/README.md).
 - **Dataset and access:** [Original CubiCasa5K dataset](https://zenodo.org/records/2613548), [prepared images and masks](https://drive.google.com/drive/folders/1OpACKByL5KgAyWkhdRskTAhZ2UaxUWFv), and [data interface](data_pipeline/handoff/). Independent reader access to the prepared folder still needs verification.
 - **Testing and evaluation:** [Test results and case analysis](README.md#test-set-comparison), [U-Net D metrics](results/unet_phase3/exp_D/test_metrics.json), and [SAM3 LoRA metrics](results/sam3_lora/test_epoch10_threshold0.5.json). The consolidated [final evaluation](docs/FINAL_EVALUATION.md) remains reserved for team completion.
-- **Individual contributions:** Pending team review and completion.
+- **Individual contributions:** [Team member contributions](README.md#individual-contributions).
