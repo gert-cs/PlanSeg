@@ -1,6 +1,6 @@
 # PlanSeg Technical Report
 
-> Historical experiment notes. The team’s final testing and evaluation section is reserved in [FINAL_EVALUATION.md](FINAL_EVALUATION.md).
+> Historical experiment notes. The final test-set results are summarized in the [README](../README.md#test-set-comparison).
 
 ## Objective and approach
 

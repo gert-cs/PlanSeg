@@ -143,7 +143,7 @@ The original test set was involved in earlier data auditing and includes known a
 
 ## Implementation guide
 
-See [implementation and data documentation](docs/IMPLEMENTATION.md) for architecture, preprocessing, data structure, dependencies, and reproducibility limits. The SAM3 source and shared runtime artifacts are documented in [SAM3 source archive](sam3_planseg/README.md). [Final testing and evaluation](docs/FINAL_EVALUATION.md) is reserved for the team to complete.
+See [implementation and data documentation](docs/IMPLEMENTATION.md) for architecture, preprocessing, data structure, dependencies, and reproducibility limits. The SAM3 source and shared runtime artifacts are documented in [SAM3 source archive](sam3_planseg/README.md). The [test-set comparison](#test-set-comparison) summarizes the final evaluation results.
 
 ## Setup and reproduction
 
