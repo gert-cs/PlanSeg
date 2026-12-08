@@ -139,7 +139,7 @@ The original test set was involved in earlier data auditing and includes known a
 
 - **[Guanyu Tao](https://github.com/gert-cs):** Set up the U-Net pipeline; investigated, cleaned, and analyzed the dataset; and designed and ran the exploratory 3-epoch and 24-epoch comparisons.
 - **[Xueyan Zhang](https://github.com/harperz567):** Designed the classical baseline pipeline, ran and analyzed the baseline experiments, and continued the U-Net experiments through the final A, C, and D runs.
-- **Sicheng Liu:** Built the SAM pipeline, fine-tuned SAM3 with LoRA, and analyzed the SAM3 results.
+- **[Sicheng Liu](https://github.com/LSC0016):** Built the SAM pipeline, fine-tuned SAM3 with LoRA, and analyzed the SAM3 results.
 
 ## Implementation guide
 
